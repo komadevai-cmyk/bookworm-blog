@@ -9,22 +9,20 @@ export function SiteHeader() {
   return (
     <header className="site-top-bar border-b border-bw-border bg-bw-paper/95 backdrop-blur-sm">
       <ScrollHideBridge />
-      <div className="mx-auto max-w-5xl px-4 py-2.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="mx-auto max-w-5xl px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <Link
             href="/"
-            className="flex items-center gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-bw-navy rounded-lg"
+            className="flex items-center gap-2 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-bw-navy rounded-lg"
           >
-            <KohaiAvatar size={38} className="shrink-0" />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="inline-block rounded bg-bw-lime px-1.5 py-0.5 text-[0.7rem] font-extrabold tracking-wide text-bw-ink">
-                  BookWorm
-                </span>
-                <span className="font-extrabold text-sm sm:text-base text-bw-ink truncate group-hover:text-bw-navy transition-colors">
-                  {SITE_CONFIG.blogName}
-                </span>
-              </div>
+            <KohaiAvatar size={34} className="shrink-0" />
+            <div className="min-w-0 flex items-center gap-1.5">
+              <span className="hidden sm:inline-block shrink-0 rounded bg-bw-lime px-1.5 py-0.5 text-[0.7rem] font-extrabold tracking-wide text-bw-ink">
+                BookWorm
+              </span>
+              <span className="font-extrabold text-[0.92rem] sm:text-base text-bw-ink truncate group-hover:text-bw-navy transition-colors">
+                {SITE_CONFIG.blogName}
+              </span>
             </div>
           </Link>
         </div>
@@ -32,15 +30,15 @@ export function SiteHeader() {
         <nav aria-label="ブログナビゲーション" className="flex items-center gap-2 sm:gap-4 shrink-0 text-xs sm:text-sm font-bold">
           <Link
             href="/about"
-            className="text-bw-inkSoft hover:text-bw-navy px-2 py-1 rounded transition-colors"
+            className="hidden sm:inline-block text-bw-inkSoft hover:text-bw-navy px-2 py-1 rounded transition-colors"
           >
             このブログについて
           </Link>
           <a
             href={`${SITE_CONFIG.siteOrigin}/jp`}
-            className="rounded-full border border-bw-ink/30 bg-bw-parchment px-3 py-1 text-bw-ink hover:bg-bw-lime transition-colors"
+            className="whitespace-nowrap rounded-full border border-bw-ink/30 bg-bw-parchment px-2.5 sm:px-3 py-1 text-bw-ink hover:bg-bw-lime transition-colors"
           >
-            BookWorm本館 →
+            <span className="hidden sm:inline">BookWorm</span>本館 →
           </a>
         </nav>
       </div>
