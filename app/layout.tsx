@@ -1,0 +1,92 @@
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import { SITE_CONFIG, canonicalBlogUrl } from '@/lib/site-config';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
+import './globals.css';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteOrigin),
+  title: {
+    default: SITE_CONFIG.fullTitle,
+    template: `%s｜${SITE_CONFIG.blogName}`,
+  },
+  description: SITE_CONFIG.description,
+  alternates: {
+    canonical: canonicalBlogUrl('/'),
+    types: {
+      'application/rss+xml': canonicalBlogUrl('/rss.xml'),
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ja_JP',
+    siteName: `${SITE_CONFIG.blogName}（${SITE_CONFIG.brandParent}）`,
+    title: SITE_CONFIG.fullTitle,
+    description: SITE_CONFIG.description,
+    url: canonicalBlogUrl('/'),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_CONFIG.fullTitle,
+    description: SITE_CONFIG.description,
+  },
+  verification: {
+    google: SITE_CONFIG.gscVerification,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const gaId = SITE_CONFIG.gaMeasurementId;
+
+  return (
+    <html lang="ja">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@600;700&display=swap"
+          rel="stylesheet"
+        />
+        {/* BookWorm 共通 Google AdSense */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adsenseClient}`}
+          crossOrigin="anonymous"
+        />
+        {/* 任意: 環境変数 NEXT_PUBLIC_GA_MEASUREMENT_ID が設定された時点でGA4自動有効化 */}
+        {gaId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="bw-blog-ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+            </Script>
+          </>
+        ) : null}
+      </head>
+      <body className="min-h-screen flex flex-col bg-bw-paper text-bw-ink antialiased">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
