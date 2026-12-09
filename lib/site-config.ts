@@ -32,14 +32,14 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     name: '習慣化・先延ばし対策',
     shortName: '習慣・行動',
     description: '三日坊主・先延ばし・意志力頼みを卒業するための、行動科学ベースの実践記事。',
-    accent: '#2563EB',
+    accent: '#2F6B4F',
   },
   'decision-thinking': {
     id: 'decision-thinking',
     name: '思考整理・優先順位',
     shortName: '思考・仕事術',
     description: 'タスク過多・残業・モヤモヤを断ち切る、名著の判断フレームワークと整理術。',
-    accent: '#1E3A8A',
+    accent: '#1E3A5F',
   },
   communication: {
     id: 'communication',
@@ -53,14 +53,14 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     name: '睡眠・回復・パフォーマンス',
     shortName: '睡眠・回復',
     description: '根性論ではなく睡眠学と一次研究から、翌日の集中力を取り戻す現実解。',
-    accent: '#0F766E',
+    accent: '#3F6212',
   },
   'reading-pillar': {
     id: 'reading-pillar',
     name: '名著まとめ・ガイド',
     shortName: 'まとめ・入門',
     description: '悩み別に読むべき名著と実践ルートを一気見できる保存版ガイド。',
-    accent: '#6D28D9',
+    accent: '#5B4B8A',
   },
 };
 

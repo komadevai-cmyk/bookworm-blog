@@ -12,6 +12,7 @@ import {
 import { SITE_CONFIG, canonicalBlogUrl } from '@/lib/site-config';
 import { KohaiAvatar } from '@/components/KohaiAvatar';
 import { PostCard } from '@/components/PostCard';
+import { BlogSidebar } from '@/components/BlogSidebar';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -79,6 +80,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const allPosts = getAllPosts();
   const cat = getCategoryMeta(post.category);
   const { html, toc } = prepareArticleBody(post.bodyHtml);
   const related = getRelatedPosts(post, 4);
@@ -117,24 +119,18 @@ export default async function BlogArticlePage({ params }: PageProps) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'BookWorm',
-        item: `${SITE_CONFIG.siteOrigin}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: SITE_CONFIG.blogName,
+        name: 'ホーム',
         item: canonicalBlogUrl('/'),
       },
       {
         '@type': 'ListItem',
-        position: 3,
+        position: 2,
         name: cat.name,
         item: canonicalBlogUrl(`/category/${cat.id}`),
       },
       {
         '@type': 'ListItem',
-        position: 4,
+        position: 3,
         name: post.title,
         item: canonicalUrl,
       },
@@ -158,7 +154,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
       : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <div className="mx-auto max-w-[1100px] px-4 py-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -175,181 +171,166 @@ export default async function BlogArticlePage({ params }: PageProps) {
       ) : null}
 
       {/* Breadcrumb */}
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-bw-muted flex flex-wrap items-center gap-1.5">
-        <a href={`${SITE_CONFIG.siteOrigin}/`} className="hover:underline">
-          BookWorm
-        </a>
-        <span aria-hidden="true">/</span>
-        <Link href="/" className="hover:underline">
-          ブログ
+      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-[#6B7280] flex flex-wrap items-center gap-1.5">
+        <Link href="/" className="hover:text-[#1E3A5F] hover:underline">
+          ホーム
         </Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/category/${cat.id}`} className="hover:underline font-bold text-bw-navy">
+        <span aria-hidden="true">›</span>
+        <Link href={`/category/${cat.id}`} className="hover:text-[#1E3A5F] hover:underline">
           {cat.name}
         </Link>
+        <span aria-hidden="true">›</span>
+        <span className="text-[#4B5563] truncate max-w-[260px] sm:max-w-md">{post.bookTitle}</span>
       </nav>
 
-      <article className="rounded-2xl border border-bw-border bg-white p-5 sm:p-8 shadow-sm">
-        {/* Category & meta */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <Link
-            href={`/category/${cat.id}`}
-            className="rounded-full px-2.5 py-0.5 font-extrabold text-white"
-            style={{ backgroundColor: cat.accent }}
-          >
-            {cat.name}
-          </Link>
-          <span className="rounded-full bg-bw-parchment px-2.5 py-0.5 font-bold text-bw-ink">
-            対象：{post.targetAudience}
-          </span>
-          <time dateTime={post.publishedAt} className="text-bw-muted">
-            公開：{formatJpDate(post.publishedAt)}
-          </time>
-          {post.updatedAt && post.updatedAt !== post.publishedAt ? (
-            <time dateTime={post.updatedAt} className="text-bw-muted">
-              （更新：{formatJpDate(post.updatedAt)}）
-            </time>
-          ) : null}
-          <span className="text-bw-muted">・約{post.readingMinutes}分</span>
-        </div>
-
-        {/* Single H1 */}
-        <h1 className="mt-3.5 text-[clamp(1.45rem,1.1rem+1.6vw,2.05rem)] font-extrabold leading-[1.36] text-bw-ink">
-          {post.title}
-        </h1>
-
-        {/* Book reference badge */}
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-bw-inkSoft bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
-          <span className="font-extrabold text-bw-navy">📕 扱う名著：</span>
-          <span className="font-bold">{post.bookTitle}</span>
-          {post.bookAuthor ? <span className="text-bw-muted">（{post.bookAuthor}）</span> : null}
-          <span className="ml-auto text-[0.7rem] text-bw-muted">※記事内にPR・アフィリエイトリンクを含みます</span>
-        </div>
-
-        {/* Discover 1200x675 LCP Eyecatch */}
-        <figure className="mt-5 overflow-hidden rounded-xl border border-bw-border bg-slate-900">
-          <img
-            src={post.eyecatch}
-            alt={post.eyecatchAlt || post.title}
-            width={1200}
-            height={675}
-            fetchPriority="high"
-            className="w-full h-auto block"
-          />
-        </figure>
-
-        {/* 不細工ハーフ後輩の冒頭吹き出し */}
-        <div className="mt-6 flex items-start gap-3.5 rounded-2xl bg-bw-parchment/75 border border-bw-border p-4">
-          <KohaiAvatar size={52} className="shrink-0" />
-          <div className="min-w-0">
-            <p className="text-xs font-extrabold text-bw-navy mb-1">{SITE_CONFIG.authorName} の本音メモ</p>
-            <p className="text-sm sm:text-[0.95rem] font-bold leading-relaxed text-bw-ink">
-              「{post.kohaiLeadQuote}」
-            </p>
-          </div>
-        </div>
-
-        {/* Native collapsible TOC */}
-        {toc.length >= 2 ? (
-          <details className="bw-disclosure mt-6" open>
-            <summary>この記事の目次（{toc.length}項目）</summary>
-            <ol className="px-6 pb-4 pt-1 space-y-2 text-sm text-bw-inkSoft list-decimal list-inside">
-              {toc.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className="hover:text-bw-navy hover:underline font-medium">
-                    {item.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </details>
-        ) : null}
-
-        {/* Main Article Prose */}
-        <div
-          className="blog-prose mt-7"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-
-        {/* Optional Native <details> FAQ */}
-        {post.faq && post.faq.length > 0 ? (
-          <section className="mt-10 pt-6 border-t border-bw-border" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" className="text-lg font-extrabold text-bw-ink mb-4">
-              よくある質問（後輩の率直回答）
-            </h2>
-            <div className="space-y-3">
-              {post.faq.map((item, idx) => (
-                <details key={idx} className="bw-disclosure">
-                  <summary>{item.q}</summary>
-                  <div className="px-5 pb-4 text-sm leading-relaxed text-bw-inkSoft">
-                    {item.a}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {/* Primary Sources */}
-        {post.sources && post.sources.length > 0 ? (
-          <section className="mt-8 rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <h2 className="text-xs font-extrabold text-slate-700 mb-2">
-              確認した公開書誌・一次研究ソース
-            </h2>
-            <ul className="space-y-1 text-xs text-slate-600 list-disc list-inside">
-              {post.sources.map((src, i) => (
-                <li key={i}>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-700 hover:underline break-all"
-                  >
-                    {src.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        {/* Author Box */}
-        <aside className="mt-10 rounded-2xl border border-bw-border bg-bw-paper p-5 flex flex-col sm:flex-row items-start gap-4">
-          <KohaiAvatar size={64} className="shrink-0" />
-          <div className="min-w-0">
-            <p className="text-xs font-extrabold text-bw-muted">この記事を書いた人</p>
-            <p className="text-base font-extrabold text-bw-ink mt-0.5">
-              {SITE_CONFIG.authorName}
-              <span className="ml-2 text-xs font-bold text-bw-navy">{SITE_CONFIG.authorRole}</span>
-            </p>
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-bw-inkSoft">
-              {SITE_CONFIG.authorBio}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold">
-              <Link href="/about" className="text-bw-navy hover:underline">
-                編集方針・未購入本ポリシーを読む →
+      {/* Authentic 2-Column Japanese Blog Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-7 items-start">
+        <div className="min-w-0">
+          <article className="bg-white border border-[#E5E5E0] rounded-[4px] p-5 sm:p-8">
+            {/* Category label + dates */}
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <Link
+                href={`/category/${cat.id}`}
+                className="px-2.5 py-0.5 font-bold text-white rounded-[2px]"
+                style={{ backgroundColor: cat.accent }}
+              >
+                {cat.name}
               </Link>
-              <a href={`${SITE_CONFIG.siteOrigin}/jp`} className="text-bw-ink hover:underline">
-                BookWorm 本館で名作を読む →
-              </a>
+              <time dateTime={post.publishedAt} className="text-[#767676]">
+                公開：{formatJpDate(post.publishedAt)}
+              </time>
+              {post.updatedAt && post.updatedAt !== post.publishedAt ? (
+                <time dateTime={post.updatedAt} className="text-[#767676]">
+                  ／ 更新：{formatJpDate(post.updatedAt)}
+                </time>
+              ) : null}
+              <span className="text-[#767676]">・約{post.readingMinutes}分で読めます</span>
             </div>
-          </div>
-        </aside>
-      </article>
 
-      {/* Related Posts Grid (guarantees zero orphan articles) */}
-      {related.length > 0 ? (
-        <section className="mt-10" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-lg font-extrabold text-bw-ink mb-4">
-            あわせて読みたい名著の実践記事
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {related.map((rp) => (
-              <PostCard key={rp.slug} post={rp} />
-            ))}
-          </div>
-        </section>
-      ) : null}
+            {/* Single H1 */}
+            <h1 className="mt-3.5 text-[clamp(1.38rem,1.08rem+1.4vw,1.88rem)] font-bold leading-[1.42] text-[#1A1A1A]">
+              {post.title}
+            </h1>
+
+            {/* Quiet PR & book reference line */}
+            <div className="mt-3 pb-3.5 border-b border-[#EFEFED] flex flex-wrap items-center justify-between gap-2 text-xs text-[#666666]">
+              <span>
+                取り上げる本：<strong className="text-[#222222]">{post.bookTitle}</strong>
+                {post.bookAuthor ? `（${post.bookAuthor}）` : ''}
+              </span>
+              <span className="text-[11px] text-[#888888]">※本記事はプロモーションを含みます</span>
+            </div>
+
+            {/* Bright Editorial 1200x675 Eyecatch */}
+            <figure className="mt-5 overflow-hidden rounded-[3px] border border-[#E5E5E0] bg-[#F4EFE6]">
+              <img
+                src={post.eyecatch}
+                alt={post.eyecatchAlt || post.title}
+                width={1200}
+                height={675}
+                fetchPriority="high"
+                className="w-full h-auto block"
+              />
+            </figure>
+
+            {/* Authentic Japanese Blog Speech Bubble (吹き出し) */}
+            <div className="mt-6 flex items-start gap-4">
+              <div className="flex flex-col items-center shrink-0">
+                <KohaiAvatar size={56} />
+                <span className="mt-1 text-[10px] text-[#767676] font-medium">後輩</span>
+              </div>
+              <div className="kohai-bubble flex-1 px-4 py-3 text-sm leading-relaxed text-[#2B2B2B]">
+                {post.kohaiLeadQuote}
+              </div>
+            </div>
+
+            {/* Native collapsible TOC */}
+            {toc.length >= 2 ? (
+              <details className="bw-disclosure mt-6" open>
+                <summary>この記事の目次</summary>
+                <ol className="px-6 pb-4 pt-1 space-y-1.5 text-[13px] text-[#4B5563] list-decimal list-inside">
+                  {toc.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`} className="hover:text-[#1E3A5F] hover:underline">
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ) : null}
+
+            {/* Main Prose */}
+            <div
+              className="blog-prose mt-7"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+
+            {/* Native <details> FAQ */}
+            {post.faq && post.faq.length > 0 ? (
+              <section className="mt-10 pt-6 border-t border-[#EFEFED]" aria-labelledby="faq-heading">
+                <h2 id="faq-heading" className="text-base sm:text-lg font-bold text-[#1A1A1A] mb-4">
+                  よくある質問
+                </h2>
+                <div className="space-y-2.5">
+                  {post.faq.map((item, idx) => (
+                    <details key={idx} className="bw-disclosure">
+                      <summary>Q. {item.q}</summary>
+                      <div className="px-5 pb-4 text-sm leading-relaxed text-[#4B5563]">
+                        {item.a}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {/* Author Box */}
+            <div className="mt-10 border-t border-[#E5E5E0] pt-6">
+              <p className="text-xs font-bold text-[#767676] mb-3">この記事を書いた人</p>
+              <div className="flex flex-col sm:flex-row items-start gap-4 bg-[#FAFAF8] border border-[#E5E5E0] rounded-[4px] p-4">
+                <KohaiAvatar size={64} />
+                <div className="min-w-0">
+                  <p className="font-bold text-sm text-[#1A1A1A]">
+                    {SITE_CONFIG.authorName}
+                    <span className="ml-2 text-xs font-normal text-[#767676]">
+                      （BookWorm 編集部）
+                    </span>
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+                    {SITE_CONFIG.authorBio}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-4 text-xs font-bold">
+                    <Link href="/about" className="text-[#1E3A5F] hover:underline">
+                      編集方針・未購入本ポリシー »
+                    </Link>
+                    <a href={`${SITE_CONFIG.siteOrigin}/jp`} className="text-[#4B5563] hover:underline">
+                      BookWorm 本館を見る ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* Related Articles */}
+          {related.length > 0 ? (
+            <section className="mt-7 bg-white border border-[#E5E5E0] rounded-[4px] p-5 sm:p-6" aria-labelledby="related-heading">
+              <h2 id="related-heading" className="widget-heading">
+                あわせて読みたい記事
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {related.map((rp) => (
+                  <PostCard key={rp.slug} post={rp} />
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
+
+        {/* Right Sidebar with Sticky Article TOC */}
+        <BlogSidebar allPosts={allPosts} toc={toc} currentSlug={post.slug} />
+      </div>
     </div>
   );
 }
