@@ -13,6 +13,7 @@ import { SITE_CONFIG, canonicalBlogUrl } from '@/lib/site-config';
 import { KohaiAvatar } from '@/components/KohaiAvatar';
 import { PostCard } from '@/components/PostCard';
 import { BlogSidebar } from '@/components/BlogSidebar';
+import { BasketballArticleSidebar } from '@/components/BasketballArticleSidebar';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -156,6 +157,285 @@ export default async function BlogArticlePage({ params }: PageProps) {
           })),
         }
       : null;
+
+  const isBasketball = post.category === 'basketball';
+  const basketballPosts = isBasketball
+    ? allPosts.filter((p) => p.category === 'basketball')
+    : [];
+
+  if (isBasketball) {
+    return (
+      <div className="relative bg-[#0B1120] text-slate-100 overflow-x-clip">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        {faqJsonLd ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        ) : null}
+
+        {/* Subtle Arena Spotlight & Court Lines */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] overflow-hidden"
+        >
+          <div className="absolute -top-28 right-[-8%] w-[520px] h-[520px] rounded-full bg-[#F97316]/12 blur-[120px]" />
+          <div className="absolute top-12 left-[-8%] w-[400px] h-[400px] rounded-full bg-sky-500/8 blur-[120px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1160px] px-4 sm:px-6 pt-6 pb-16 sm:pt-9 sm:pb-20">
+          {/* Dark Breadcrumb + Hub Return Pill */}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <nav
+              aria-label="パンくずリスト"
+              className="text-xs text-slate-400 flex flex-wrap items-center gap-1.5"
+            >
+              <Link href="/" className="hover:text-[#FB923C] transition-colors">
+                ホーム
+              </Link>
+              <span aria-hidden="true" className="text-slate-600">/</span>
+              <Link href="/category/basketball" className="hover:text-[#FB923C] transition-colors">
+                {cat.name}
+              </Link>
+              <span aria-hidden="true" className="text-slate-600">/</span>
+              <span className="text-slate-200 truncate max-w-[260px] sm:max-w-md">
+                {post.bookTitle}
+              </span>
+            </nav>
+
+            <Link
+              href="/category/basketball"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-3 py-1 text-[11px] font-bold text-[#FB923C] hover:bg-[#F97316] hover:text-[#0B1120] transition-colors"
+            >
+              ← バスケ・NBAハブへ
+            </Link>
+          </div>
+
+          {/* 2-Column Sporty Dark Arena Article Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-8 items-start">
+            <div className="min-w-0">
+              <article className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_14px_42px_rgba(0,0,0,0.45)]">
+                {/* Upper Sporty Dark Arena Header + Cover + Cat Quote + TOC */}
+                <div className="bg-[#111827] p-5 sm:p-8">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                    <Link
+                      href="/category/basketball"
+                      className="rounded-full bg-[#F97316] px-3 py-0.5 font-extrabold text-[#0B1120] hover:bg-[#FB923C] transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                    <span className="font-sport text-[11px] tracking-[0.14em] uppercase text-[#FB923C] font-bold">
+                      HOOPPICK GUIDE
+                    </span>
+                    <time dateTime={post.publishedAt} className="text-slate-400">
+                      公開：{formatJpDate(post.publishedAt)}
+                    </time>
+                    {post.updatedAt && post.updatedAt !== post.publishedAt ? (
+                      <time dateTime={post.updatedAt} className="text-slate-400">
+                        ／ 更新：{formatJpDate(post.updatedAt)}
+                      </time>
+                    ) : null}
+                    <span className="text-slate-400">・約{post.readingMinutes}分</span>
+                  </div>
+
+                  <h1 className="mt-4 font-sans text-[clamp(1.38rem,1.08rem+1.45vw,1.95rem)] font-black leading-[1.38] tracking-tight text-white">
+                    {post.title}
+                  </h1>
+
+                  <div className="mt-3.5 pb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <span>
+                      テーマ：<strong className="text-slate-100">{post.bookTitle}</strong>
+                    </span>
+                    <span className="text-[11px] text-slate-400">※本記事はプロモーションを含みます</span>
+                  </div>
+
+                  {/* Sporty 1200x675 Cover */}
+                  <figure className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#0F172A]">
+                    <img
+                      src={post.eyecatch}
+                      alt={post.eyecatchAlt || post.title}
+                      width={1200}
+                      height={675}
+                      fetchPriority="high"
+                      className="w-full h-auto block"
+                    />
+                  </figure>
+
+                  {/* Dark Arena Cat Speech Bubble */}
+                  <div className="mt-7 flex items-start gap-4">
+                    <div className="flex flex-col items-center shrink-0">
+                      <KohaiAvatar size={56} className="border-[#F97316]/80" />
+                      <span className="mt-1.5 text-[10px] text-slate-400 font-semibold">後輩</span>
+                    </div>
+                    <div className="kohai-bubble-dark flex-1 px-4 py-3.5 text-sm leading-[1.85] text-slate-200">
+                      {post.kohaiLeadQuote}
+                    </div>
+                  </div>
+
+                  {/* Dark Collapsible TOC */}
+                  {toc.length >= 2 ? (
+                    <details className="bw-disclosure-dark mt-7" open>
+                      <summary>この記事の目次</summary>
+                      <ol className="px-6 pb-4 pt-1 space-y-2 text-[13px] text-slate-300 list-decimal list-inside">
+                        {toc.map((item) => (
+                          <li key={item.id}>
+                            <a href={`#${item.id}`} className="hover:text-[#FB923C] transition-colors">
+                              {item.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  ) : null}
+                </div>
+
+                {/* High-Contrast Light Reading Sheet (keeps inline Rakuten cards & comparison tables crisp & legible) */}
+                <div
+                  className="bg-white text-[#1F2937] border-t-4 border-t-[#F97316] p-5 sm:p-9"
+                  style={{ colorScheme: 'only light' }}
+                >
+                  <div
+                    className="blog-prose blog-prose-sport"
+                    dangerouslySetInnerHTML={{ __html: html }}
+                  />
+
+                  {post.faq && post.faq.length > 0 ? (
+                    <section className="mt-12 pt-7 border-t border-slate-200" aria-labelledby="faq-heading">
+                      <h2 id="faq-heading" className="font-sans text-lg font-extrabold text-[#0F172A] mb-4">
+                        よくある質問
+                      </h2>
+                      <div className="space-y-3">
+                        {post.faq.map((item, idx) => (
+                          <details key={idx} className="bw-disclosure">
+                            <summary>Q. {item.q}</summary>
+                            <div className="px-5 pb-4 text-sm leading-relaxed text-[#475569]">
+                              {item.a}
+                            </div>
+                          </details>
+                        ))}
+                      </div>
+                    </section>
+                  ) : null}
+                </div>
+
+                {/* Lower Sporty Dark Arena Author & Community Footer */}
+                <div className="bg-[#111827] border-t border-white/10 p-5 sm:p-8">
+                  <p className="font-sport text-[11px] tracking-[0.18em] uppercase text-[#FB923C] font-bold mb-3">
+                    WRITTEN BY // HOOPPICK
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-start gap-4 rounded-xl border border-white/10 bg-[#0F172A] p-5">
+                    <KohaiAvatar size={64} className="border-[#F97316]/80" />
+                    <div className="min-w-0">
+                      <p className="font-sans font-extrabold text-base text-white">
+                        {SITE_CONFIG.authorName}
+                        <span className="ml-2 text-xs font-normal text-slate-400">
+                          SE・バスケ＆NBAギア検証
+                        </span>
+                      </p>
+                      <p className="mt-2 text-xs leading-[1.85] text-slate-300">
+                        NBA観戦環境・屋外＆屋内バッシュ・ミニバス育成ギアまで、公式仕様と実売条件をベースに後悔しない選び方を整理しています。
+                      </p>
+                      <div className="mt-3.5 flex flex-wrap gap-2.5 text-xs font-bold">
+                        <Link
+                          href="/category/basketball"
+                          className="inline-flex items-center rounded-full bg-[#F97316] px-3.5 py-1.5 text-[#0B1120] hover:bg-[#FB923C] transition-colors"
+                        >
+                          バスケ・NBA記事一覧へ →
+                        </Link>
+                        <a
+                          href="https://www.youtube.com/@HoopPick-com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-slate-200 hover:border-[#F97316] hover:text-[#FB923C] transition-colors"
+                        >
+                          ▶ YouTubeを見る ↗
+                        </a>
+                        <a
+                          href="https://x.com/HOOPPICK_com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-slate-200 hover:border-[#F97316] hover:text-[#FB923C] transition-colors"
+                        >
+                          X @HOOPPICK_com ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              {/* Sporty Dark Related Basketball Articles */}
+              {related.length > 0 ? (
+                <section className="mt-10" aria-labelledby="related-heading">
+                  <div className="mb-4 flex items-center gap-2.5">
+                    <span className="inline-block w-1 h-5 rounded-full bg-[#F97316]" />
+                    <h2
+                      id="related-heading"
+                      className="font-sport text-lg tracking-[0.06em] uppercase text-white"
+                    >
+                      RELATED GEAR &amp; GUIDES
+                    </h2>
+                    <span className="text-xs text-slate-400">あわせて読みたいバスケ記事</span>
+                  </div>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    {related.map((rp) => (
+                      <article
+                        key={rp.slug}
+                        className="sport-card group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111827] hover:border-[#F97316]/60 shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all"
+                      >
+                        <div className="aspect-[16/9] w-full overflow-hidden bg-[#0F172A] border-b border-white/5">
+                          <img
+                            src={rp.eyecatch}
+                            alt={rp.eyecatchAlt || rp.title}
+                            width={1200}
+                            height={675}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                          />
+                        </div>
+                        <div className="p-4 flex-1 flex flex-col justify-between">
+                          <div>
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                              <span className="font-sport tracking-[0.1em] uppercase font-bold text-[#FB923C]">
+                                {getCategoryMeta(rp.category).shortName}
+                              </span>
+                              <time dateTime={rp.publishedAt}>{formatJpDate(rp.publishedAt)}</time>
+                            </div>
+                            <h3 className="mt-2 text-[14.5px] font-bold leading-[1.48] text-slate-50 group-hover:text-[#FB923C] transition-colors line-clamp-2">
+                              <Link href={`/${rp.slug}`} className="card-link">
+                                {rp.title}
+                              </Link>
+                            </h3>
+                          </div>
+                          <p className="mt-3 pt-2.5 border-t border-white/[0.07] text-[11px] text-slate-400 truncate">
+                            {rp.bookTitle}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </div>
+
+            {/* Right Dark Arena Basketball Sidebar with Sticky TOC */}
+            <BasketballArticleSidebar
+              basketballPosts={basketballPosts}
+              toc={toc}
+              currentSlug={post.slug}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-7 sm:py-10">

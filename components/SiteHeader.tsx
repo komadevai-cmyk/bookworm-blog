@@ -6,9 +6,19 @@ import { usePathname } from 'next/navigation';
 import { CATEGORIES, SITE_CONFIG } from '@/lib/site-config';
 import { KohaiAvatar } from './KohaiAvatar';
 
-export function SiteHeader() {
-  const pathname = usePathname() || '';
-  const isBasketball = pathname === '/category/basketball' || pathname.startsWith('/category/basketball/');
+interface SiteHeaderProps {
+  basketballSlugs?: string[];
+}
+
+export function SiteHeader({ basketballSlugs = [] }: SiteHeaderProps) {
+  const rawPathname = usePathname() || '';
+  const pathname = rawPathname.replace(/^\/blog(?=\/|$)/, '') || '/';
+  const slugSegment = pathname.replace(/^\/+|\/+$/g, '');
+  const isBasketballArticle = slugSegment !== '' && !slugSegment.includes('/') && basketballSlugs.includes(slugSegment);
+  const isBasketball =
+    pathname === '/category/basketball' ||
+    pathname.startsWith('/category/basketball/') ||
+    isBasketballArticle;
   const catList = Object.values(CATEGORIES);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const [compact, setCompact] = useState(false);
@@ -169,7 +179,9 @@ export function SiteHeader() {
               すべて
             </Link>
             {catList.map((cat) => {
-              const active = pathname === `/category/${cat.id}`;
+              const active =
+                pathname === `/category/${cat.id}` ||
+                (cat.id === 'basketball' && isBasketballArticle);
               return (
                 <Link
                   key={cat.id}

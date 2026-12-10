@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { KohaiAvatar } from './KohaiAvatar';
+import { YouTubeShowcaseSection } from './YouTubeShowcaseSection';
 
 export type SportSubGenre = 'watching' | 'shoes' | 'minibus' | 'goods';
 
@@ -270,6 +271,9 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
             </div>
           </section>
         ) : null}
+
+        {/* Sporty Dark Arena YouTube Shorts Showcase */}
+        <YouTubeShowcaseSection variant="dark" />
 
         {/* Interactive Sporty Sub-Topic Filter Bar + Dark Glass Search */}
         <section aria-label="バスケ記事の絞り込みと一覧">

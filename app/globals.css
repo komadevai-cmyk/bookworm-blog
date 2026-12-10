@@ -259,3 +259,99 @@ details.bw-disclosure:not([open])::details-content {
   outline: 2px solid #F97316;
   outline-offset: 2px;
 }
+
+/* Sporty Dark Arena speech bubble & collapsible TOC for Basketball articles */
+.kohai-bubble-dark {
+  position: relative;
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+
+.kohai-bubble-dark::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: #0F172A;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transform: rotate(45deg);
+}
+
+details.bw-disclosure-dark {
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+details.bw-disclosure-dark > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #F8FAFC;
+  line-height: 1.45;
+}
+
+details.bw-disclosure-dark > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.bw-disclosure-dark > summary::before {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex-shrink: 0;
+  border-right: 2px solid #F97316;
+  border-bottom: 2px solid #F97316;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+details.bw-disclosure-dark[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+/* Sporty prose accents inside the crisp white reading sheet of Basketball articles */
+.blog-prose-sport {
+  color: #1F2937;
+}
+
+.blog-prose-sport h2 {
+  font-family: var(--font-sans-jp);
+  font-weight: 800;
+  color: #0F172A;
+  background: #F1F5F9;
+  border-left: 5px solid #F97316;
+  border-radius: 0 8px 8px 0;
+}
+
+.blog-prose-sport h3 {
+  font-family: var(--font-sans-jp);
+  font-weight: 700;
+  color: #0B1F3A;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.blog-prose-sport a {
+  color: #C2410C;
+  text-decoration-color: rgba(194, 65, 12, 0.45);
+}
+
+.blog-prose-sport a:hover {
+  color: #0B1F3A;
+  text-decoration-color: #0B1F3A;
+}
+
+.blog-prose-sport thead th {
+  background-color: #0B1F3A;
+  color: #FFFFFF;
+  border-color: #CBD5E1;
+}

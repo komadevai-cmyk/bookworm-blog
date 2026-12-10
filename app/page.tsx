@@ -3,6 +3,7 @@ import { SITE_CONFIG, canonicalBlogUrl } from '@/lib/site-config';
 import { formatJpDate, getAllPosts, getCategoryMeta, getCleanCoverPhoto } from '@/lib/posts';
 import { BlogSidebar } from '@/components/BlogSidebar';
 import { PostFeedClient, type FeedPostItem } from '@/components/PostFeedClient';
+import { YouTubeShowcaseSection } from '@/components/YouTubeShowcaseSection';
 
 export const dynamic = 'force-static';
 
@@ -148,6 +149,7 @@ export default function BlogHomePage() {
       {/* Refined 2-Column Editorial Body */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-9 items-start">
         <div className="min-w-0">
+          <YouTubeShowcaseSection variant="light" />
           <PostFeedClient posts={feedItems} />
         </div>
         <BlogSidebar allPosts={posts} />

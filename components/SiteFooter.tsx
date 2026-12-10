@@ -5,9 +5,18 @@ import { usePathname } from 'next/navigation';
 import { CATEGORIES, SITE_CONFIG } from '@/lib/site-config';
 import { KohaiAvatar } from './KohaiAvatar';
 
-export function SiteFooter() {
-  const pathname = usePathname() || '';
-  const isBasketball = pathname === '/category/basketball' || pathname.startsWith('/category/basketball/');
+interface SiteFooterProps {
+  basketballSlugs?: string[];
+}
+
+export function SiteFooter({ basketballSlugs = [] }: SiteFooterProps) {
+  const rawPathname = usePathname() || '';
+  const pathname = rawPathname.replace(/^\/blog(?=\/|$)/, '') || '/';
+  const slugSegment = pathname.replace(/^\/+|\/+$/g, '');
+  const isBasketball =
+    pathname === '/category/basketball' ||
+    pathname.startsWith('/category/basketball/') ||
+    (slugSegment !== '' && !slugSegment.includes('/') && basketballSlugs.includes(slugSegment));
 
   return (
     <footer

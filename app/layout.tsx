@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { SITE_CONFIG, canonicalBlogUrl } from '@/lib/site-config';
+import { getAllPosts } from '@/lib/posts';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import './globals.css';
@@ -68,6 +69,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const gaId = SITE_CONFIG.gaMeasurementId;
+  const basketballSlugs = getAllPosts()
+    .filter((p) => p.category === 'basketball')
+    .map((p) => p.slug);
 
   return (
     <html lang="ja">
@@ -98,9 +102,9 @@ export default function RootLayout({
         ) : null}
       </head>
       <body className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#24201C] antialiased">
-        <SiteHeader />
+        <SiteHeader basketballSlugs={basketballSlugs} />
         <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <SiteFooter basketballSlugs={basketballSlugs} />
       </body>
     </html>
   );

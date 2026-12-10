@@ -48,6 +48,19 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+function stripLeadingNumbering(text: string): string {
+  // Strip redundant numeric prefixes like "1. ", "1．", "① ", "1) ", "(1) ", "【1】"
+  // so <ol class="list-decimal"> never renders "1. 1."
+  return (
+    text
+      .replace(
+        /^\s*(?:第\s*[0-9０-９]{1,2}\s*章[：:・\s]*|[0-9０-９]{1,2}\s*[.．、:：)）]\s*|[（(【]\s*[0-9０-９]{1,2}\s*[）)】]\s*|[①-⑳]\s*)/u,
+        ''
+      )
+      .trim() || text
+  );
+}
+
 /**
  * Extract <h2> headings from bodyHtml and inject stable id="sec-N" attributes
  * so the native <details> TOC jumps cleanly without mutating the source JSON.
@@ -57,8 +70,9 @@ export function prepareArticleBody(rawHtml: string): { html: string; toc: TocIte
   let idx = 0;
   const html = rawHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
     idx += 1;
-    const text = stripTags(inner);
-    if (!text) return match;
+    const rawText = stripTags(inner);
+    if (!rawText) return match;
+    const text = stripLeadingNumbering(rawText);
     const existingId = /\sid=["']([^"']+)["']/i.exec(attrs);
     const id = existingId ? existingId[1] : `sec-${idx}`;
     toc.push({ id, text });
