@@ -54,7 +54,7 @@ export function YouTubeShowcaseSection({ variant = 'light' }: YouTubeShowcaseSec
       className={
         isDark
           ? 'relative mb-10 sm:mb-12 rounded-2xl border border-[#F97316]/35 bg-[#111827] px-4 pb-5 pt-5 sm:px-6 sm:pb-6 sm:pt-6 shadow-[0_10px_32px_rgba(0,0,0,0.35)]'
-          : 'relative mb-9 mt-2 rounded-2xl border-2 border-[#D93829]/85 bg-white px-4 pb-5 pt-6 sm:px-5 sm:pb-6 sm:pt-7 shadow-[0_4px_18px_rgba(217,56,41,0.06)]'
+          : 'relative mb-9 mt-4 rounded-2xl border-2 border-[#D93829]/85 bg-white px-4 pb-5 pt-6 sm:px-5 sm:pb-6 sm:pt-7 shadow-[0_4px_18px_rgba(217,56,41,0.06)]'
       }
     >
       {/* Top Floating Legend Badge (Light Blog Top) or Sporty Bar (Dark Arena Hub) */}
@@ -174,14 +174,14 @@ export function YouTubeShowcaseSection({ variant = 'light' }: YouTubeShowcaseSec
                     />
 
                     {/* Top-left format pill */}
-                    <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-black/75 border border-white/15 px-2 py-0.5 text-[10px] font-bold text-[#FACC15] backdrop-blur-xs">
+                    <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-black/75 border border-white/15 px-2 py-0.5 text-[10px] font-bold text-[#FACC15] backdrop-blur-sm">
                       {video.tag}
                     </span>
 
                     {/* Authentic YouTube Red Play Button */}
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex h-11 w-14 items-center justify-center rounded-xl bg-[#FF0000]/92 text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#FF0000]"
+                      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex h-11 w-14 items-center justify-center rounded-xl bg-[#FF0000]/95 text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#FF0000]"
                     >
                       <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current ml-0.5">
                         <path d="M8 5v14l11-7z" />
