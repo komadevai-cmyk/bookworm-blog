@@ -38,45 +38,100 @@ export function SiteHeader({ basketballSlugs = [] }: SiteHeaderProps) {
 
   return (
     <>
-      {/* Row 1: Editorial Masthead (switches seamlessly to sleek dark Arena masthead on /category/basketball) */}
+      {/* Row 1: Geometric Architectural Masthead (high-contrast typography + isometric facets) */}
       <div
         className={
           isBasketball
-            ? 'bg-[#090D16] border-b border-white/10 text-white'
-            : 'bg-[#FAF8F4] border-b border-[#ECE7DD]'
+            ? 'masthead-geo-dark border-b border-white/15 text-white'
+            : 'masthead-geo-light border-b border-[#E2D8C8]'
         }
       >
-        <div className="mx-auto max-w-[1140px] px-4 sm:px-6 pt-3.5 pb-3 sm:pt-5 sm:pb-4 flex items-center justify-between gap-4">
+        {/* Top razor-sharp accent hairline */}
+        <div
+          aria-hidden="true"
+          className={
+            isBasketball
+              ? 'h-[3px] w-full bg-gradient-to-r from-[#F97316] via-[#FACC15] to-[#38BDF8]'
+              : 'h-[3px] w-full bg-gradient-to-r from-[#7A5230] via-[#C3925E] to-[#7A5230]'
+          }
+        />
+
+        {/* Decorative Geometric Flank Motifs (kept strictly outside the reading zone & low-contrast behind text) */}
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          preserveAspectRatio="xMidYMid slice"
+          viewBox="0 0 1440 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {isBasketball ? (
+            <>
+              {/* Left geometric speed facets */}
+              <polygon points="0,0 138,0 82,120 0,120" fill="#F97316" fillOpacity="0.10" />
+              <polygon points="62,0 112,0 56,120 6,120" fill="#FACC15" fillOpacity="0.06" />
+              <line x1="146" y1="0" x2="90" y2="120" stroke="#F97316" strokeOpacity="0.32" strokeWidth="1.2" />
+              {/* Center-right subtle geometric arcs & court diamond */}
+              <circle cx="960" cy="60" r="88" stroke="#38BDF8" strokeOpacity="0.16" strokeWidth="1.2" />
+              <circle cx="960" cy="60" r="46" stroke="#F97316" strokeOpacity="0.18" strokeWidth="1.2" strokeDasharray="5 5" />
+              <polygon points="1160,-10 1280,60 1160,130 1040,60" stroke="#FFFFFF" strokeOpacity="0.09" strokeWidth="1.2" />
+              {/* Far-right angled orange-gold prism */}
+              <polygon points="1310,0 1440,0 1440,120 1255,120" fill="#F97316" fillOpacity="0.12" />
+              <polygon points="1360,0 1440,0 1440,80" fill="#38BDF8" fillOpacity="0.10" />
+              <line x1="1298" y1="0" x2="1243" y2="120" stroke="#FB923C" strokeOpacity="0.35" strokeWidth="1.2" />
+            </>
+          ) : (
+            <>
+              {/* Left Bauhaus warm architectural facets */}
+              <polygon points="0,0 148,0 92,120 0,120" fill="#9A6B42" fillOpacity="0.11" />
+              <polygon points="56,0 114,0 58,120 0,120" fill="#C69766" fillOpacity="0.09" />
+              <line x1="158" y1="0" x2="102" y2="120" stroke="#9A6B42" strokeOpacity="0.28" strokeWidth="1.2" />
+              {/* Right-side mid-field compass circles & rotated rhombuses */}
+              <circle cx="920" cy="64" r="96" stroke="#9A6B42" strokeOpacity="0.16" strokeWidth="1.2" />
+              <circle cx="920" cy="64" r="54" stroke="#9A6B42" strokeOpacity="0.14" strokeWidth="1.2" strokeDasharray="4 6" />
+              <polygon points="1030,14 1076,60 1030,106 984,60" fill="#9A6B42" fillOpacity="0.06" stroke="#9A6B42" strokeOpacity="0.20" strokeWidth="1.1" />
+              {/* Far-right geometric origami prism */}
+              <polygon points="1290,0 1440,0 1440,120 1235,120" fill="#9A6B42" fillOpacity="0.11" />
+              <polygon points="1345,0 1440,0 1440,86" fill="#7A5230" fillOpacity="0.09" />
+              <polygon points="1235,120 1290,0 1345,120" fill="#D5B895" fillOpacity="0.14" />
+              <line x1="1278" y1="0" x2="1223" y2="120" stroke="#9A6B42" strokeOpacity="0.30" strokeWidth="1.2" />
+            </>
+          )}
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1140px] px-4 sm:px-6 pt-4 pb-3.5 sm:pt-5 sm:pb-[18px] flex items-center justify-between gap-4">
           <Link
             href="/"
             className="flex items-center gap-3 sm:gap-3.5 min-w-0 group focus:outline-none"
           >
             <KohaiAvatar
-              size={46}
-              className={`w-10 h-10 sm:w-12 sm:h-12 ${
-                isBasketball ? 'border-[#F97316]/80 ring-2 ring-[#F97316]/25' : ''
+              size={48}
+              className={`w-10 h-10 sm:w-12 sm:h-12 shadow-sm ${
+                isBasketball
+                  ? 'border-[#F97316]/85 ring-2 ring-[#F97316]/25'
+                  : 'border-[#C6A786] ring-2 ring-white/80'
               }`}
             />
             <div className="min-w-0">
               <p
-                className={`hidden sm:block text-[10px] tracking-[0.22em] uppercase font-semibold ${
-                  isBasketball ? 'font-sport text-[#FB923C]' : 'text-[#9A6B42]'
+                className={`hidden sm:block text-[10px] tracking-[0.22em] uppercase font-bold ${
+                  isBasketball ? 'font-sport text-[#FB923C]' : 'text-[#7D522B]'
                 }`}
               >
                 {isBasketball ? 'HOOPPICK // NBA & BASKETBALL COURT' : 'BOOKWORM EDITORIAL JOURNAL'}
               </p>
               <div
-                className={`text-[16px] sm:text-[1.45rem] font-bold tracking-[0.03em] transition-colors leading-snug ${
+                className={`text-[16px] sm:text-[1.48rem] font-bold tracking-[0.03em] transition-colors leading-snug ${
                   isBasketball
                     ? 'font-sans text-white group-hover:text-[#FB923C]'
-                    : 'font-serif text-[#24201C] group-hover:text-[#9A6B42]'
+                    : 'font-serif text-[#1F1B17] group-hover:text-[#7D522B]'
                 }`}
               >
                 {SITE_CONFIG.blogName}
               </div>
               <p
-                className={`text-[11px] truncate ${
-                  isBasketball ? 'text-slate-400' : 'text-[#8A8176]'
+                className={`text-[11px] truncate font-medium ${
+                  isBasketball ? 'text-slate-300' : 'text-[#5A5248]'
                 }`}
               >
                 {isBasketball
@@ -86,23 +141,23 @@ export function SiteHeader({ basketballSlugs = [] }: SiteHeaderProps) {
             </div>
           </Link>
 
-          <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0 text-xs">
             <Link
               href="/about"
-              className={`hidden md:inline-block transition-colors ${
+              className={`hidden md:inline-block font-medium transition-colors ${
                 isBasketball
-                  ? 'text-slate-300 hover:text-white'
-                  : 'text-[#5A534A] hover:text-[#24201C]'
+                  ? 'text-slate-200 hover:text-white'
+                  : 'text-[#3F3933] hover:text-[#7D522B]'
               }`}
             >
               このブログについて
             </Link>
             <a
               href={`${SITE_CONFIG.siteOrigin}/jp`}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 rounded-full border px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shadow-[0_1px_4px_rgba(0,0,0,0.06)] ${
                 isBasketball
-                  ? 'border-white/15 bg-white/5 text-slate-100 hover:border-[#F97316] hover:text-[#FB923C]'
-                  : 'border-[#D8D0C2] bg-white text-[#24201C] hover:border-[#9A6B42] hover:text-[#9A6B42]'
+                  ? 'border-white/20 bg-[#0B1120]/85 text-slate-100 hover:border-[#F97316] hover:text-[#FB923C]'
+                  : 'border-[#CBBFA9] bg-white/95 text-[#1F1B17] hover:border-[#7D522B] hover:text-[#7D522B]'
               }`}
             >
               <span className="hidden sm:inline">BookWorm</span>本館

@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  --in-oklab: ;
   --font-sans-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
   --font-serif-jp: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
   --editorial-bg: #F7F5F0;
@@ -14,6 +15,12 @@
   --editorial-accent: #9A6B42;
   --editorial-accent-dark: #7A5230;
   --editorial-border: #E8E3D9;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 html {
@@ -354,4 +361,48 @@ details.bw-disclosure-dark[open] > summary::before {
   background-color: #0B1F3A;
   color: #FFFFFF;
   border-color: #CBD5E1;
+}
+
+/* Geometric Editorial Masthead (Light — Bauhaus / Isometric Architectural Lattice with high-contrast text cushion) */
+.masthead-geo-light {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #F6F1E7;
+  background-image:
+    radial-gradient(ellipse 56% 120% at 24% 52%, rgba(250, 248, 244, 0.94) 0%, rgba(250, 248, 244, 0.72) 55%, rgba(250, 248, 244, 0) 100%),
+    linear-gradient(60deg, rgba(154, 107, 66, 0.085) 1px, transparent 1px),
+    linear-gradient(-60deg, rgba(154, 107, 66, 0.085) 1px, transparent 1px),
+    linear-gradient(60deg, transparent 49.2%, rgba(186, 152, 114, 0.11) 49.2%, rgba(186, 152, 114, 0.11) 50.8%, transparent 50.8%),
+    linear-gradient(120deg var(--in-oklab), #FAF8F3 0%, #F2EAE0 52%, #ECE1D2 100%);
+  background-size:
+    100% 100%,
+    44px 76px,
+    44px 76px,
+    88px 152px,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    22px 38px,
+    0 0;
+}
+
+/* Geometric Arena Masthead (Dark Basketball — Isometric Carbon Facets + Court Geometry) */
+.masthead-geo-dark {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #090E1A;
+  background-image:
+    radial-gradient(ellipse 52% 125% at 24% 50%, rgba(9, 14, 26, 0.88) 0%, rgba(9, 14, 26, 0.58) 58%, rgba(9, 14, 26, 0) 100%),
+    linear-gradient(60deg, rgba(249, 115, 22, 0.11) 1px, transparent 1px),
+    linear-gradient(-60deg, rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(125deg var(--in-oklab), #080C17 0%, #0F172A 55%, #18141E 100%);
+  background-size:
+    100% 100%,
+    46px 80px,
+    46px 80px,
+    100% 100%;
 }
