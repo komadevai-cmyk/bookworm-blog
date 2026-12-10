@@ -243,7 +243,6 @@ const SLUG_COVER_OVERRIDES: Record<string, string> = {
   'influence-weapons-say-no': '/blog/images/bg/bg-evening.jpg',
   'science-backed-habits-guide': '/blog/images/bg/bg-shelf.jpg',
   'courage-to-be-disliked-boundaries': '/blog/images/bg/bg-cafe.jpg',
-  'sleep-science-workday-recovery': '/blog/images/bg/bg-evening.jpg',
   'issue-driven-work-priority': '/blog/images/bg/bg-linen.jpg',
 };
 

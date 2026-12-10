@@ -48,13 +48,6 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     description: '頼まれごとを断れない・職場の人間関係がしんどいときの心理と線引き手順。',
     accent: '#9A3412',
   },
-  'sleep-health': {
-    id: 'sleep-health',
-    name: '睡眠・回復・パフォーマンス',
-    shortName: '睡眠・回復',
-    description: '根性論ではなく睡眠学と一次研究から、翌日の集中力を取り戻す現実解。',
-    accent: '#3F6212',
-  },
   basketball: {
     id: 'basketball',
     name: 'バスケ・NBA',
