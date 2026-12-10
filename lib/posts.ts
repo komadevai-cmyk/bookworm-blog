@@ -135,3 +135,43 @@ export function formatJpDate(iso: string): string {
   if (!m) return iso;
   return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
 }
+
+const EDITORIAL_BG_POOL = [
+  '/blog/images/bg/bg-cafe.jpg',
+  '/blog/images/bg/bg-thinking.jpg',
+  '/blog/images/bg/bg-linen.jpg',
+  '/blog/images/bg/bg-habits.jpg',
+  '/blog/images/bg/bg-shelf.jpg',
+  '/blog/images/bg/bg-evening.jpg',
+];
+
+const SLUG_COVER_OVERRIDES: Record<string, string> = {
+  'work-books-7-guide': '/blog/images/bg/bg-cafe.jpg',
+  'atomic-habits-procrastination': '/blog/images/bg/bg-habits.jpg',
+  'zero-second-thinking-memo': '/blog/images/bg/bg-linen.jpg',
+  'haisha-no-gaisen-career-recovery': '/blog/images/bg/bg-thinking.jpg',
+  'influence-weapons-say-no': '/blog/images/bg/bg-evening.jpg',
+  'science-backed-habits-guide': '/blog/images/bg/bg-shelf.jpg',
+  'courage-to-be-disliked-boundaries': '/blog/images/bg/bg-cafe.jpg',
+  'sleep-science-workday-recovery': '/blog/images/bg/bg-evening.jpg',
+  'issue-driven-work-priority': '/blog/images/bg/bg-linen.jpg',
+};
+
+/**
+ * ホームページの雑誌風モザイクや一覧カードでは文字被りのない自然な写真を使い、
+ * カスタムアップロード画像や背景直接指定の記事はそのまま表示する。
+ */
+export function getCleanCoverPhoto(post: Pick<BlogPost, 'slug' | 'eyecatch' | 'category' | 'isPillar'>): string {
+  if (post.eyecatch && !post.eyecatch.includes('/images/eyecatch/')) {
+    return post.eyecatch;
+  }
+  if (SLUG_COVER_OVERRIDES[post.slug]) {
+    return SLUG_COVER_OVERRIDES[post.slug];
+  }
+  if (post.isPillar) return '/blog/images/bg/bg-cafe.jpg';
+  let hash = 0;
+  for (let i = 0; i < post.slug.length; i++) {
+    hash = (hash * 31 + post.slug.charCodeAt(i)) >>> 0;
+  }
+  return EDITORIAL_BG_POOL[hash % EDITORIAL_BG_POOL.length];
+}

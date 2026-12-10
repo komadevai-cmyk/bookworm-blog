@@ -11,7 +11,6 @@ interface BlogSidebarProps {
 }
 
 export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
-  // Curated popular ranking order (pillar + high-demand flagship posts)
   const popularOrder = [
     'work-books-7-guide',
     'influence-weapons-say-no',
@@ -31,31 +30,33 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
   }
 
   return (
-    <aside aria-label="サイドバー" className="space-y-6">
-      {/* 1. Author Profile Widget (Classic Japanese Blogger Sidebar) */}
-      <section className="bg-white border border-[#E5E5E0] rounded-[4px] p-5">
-        <h2 className="widget-heading">書いている人</h2>
-        <div className="flex flex-col items-center text-center">
-          <KohaiAvatar size={84} className="mb-3" />
-          <p className="font-bold text-[15px] text-[#1A1A1A]">{SITE_CONFIG.authorName}</p>
-          <p className="text-[11px] text-[#767676] mt-0.5">
-            BookWorm 編集部／読書と現場仕事術のメモ帳
+    <aside aria-label="サイドバー" className="space-y-7">
+      {/* 1. Stylish Cat Profile Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E8E3D9] bg-white shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
+        <div className="h-14 bg-gradient-to-r from-[#EFE9DE] via-[#F5F0E6] to-[#EAE2D3]" />
+        <div className="px-5 pb-6 -mt-10 flex flex-col items-center text-center">
+          <KohaiAvatar size={86} className="ring-4 ring-white" />
+          <p className="mt-3 font-serif font-bold text-base text-[#24201C] tracking-wide">
+            {SITE_CONFIG.authorName}
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-[#4B5563] text-left">
-            キラキラ自己啓発が苦手な現場派の後輩キャラ。名著の公開一次情報と論文だけを使って「明日の職場で何を削るか」を本音で整理しています。未購入本は未購入と正直に書きます。
+          <p className="text-[11px] tracking-[0.06em] text-[#9A6B42] mt-0.5">
+            読書と現場仕事術のメモ帳
+          </p>
+          <p className="mt-3 text-xs leading-[1.85] text-[#5A534A] text-left">
+            意識高い系のキラキラ自己啓発がちょっと苦手な現場派の後輩キャラ。名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書いています。
           </p>
           <Link
             href="/about"
-            className="mt-3.5 inline-block text-xs font-bold text-[#1E3A5F] hover:underline"
+            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#24201C] border-b border-[#9A6B42] pb-0.5 hover:text-[#9A6B42] transition-colors"
           >
-            プロフィール・編集方針を読む »
+            プロフィール・編集方針を読む →
           </Link>
         </div>
       </section>
 
-      {/* 2. Blog Search Box */}
-      <section className="bg-white border border-[#E5E5E0] rounded-[4px] p-5">
-        <h2 className="widget-heading">記事を検索</h2>
+      {/* 2. Search Widget */}
+      <section className="rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
+        <h2 className="widget-heading">記事をさがす</h2>
         <SidebarSearchBox
           posts={allPosts.map((p) => ({
             slug: p.slug,
@@ -66,63 +67,46 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
         />
       </section>
 
-      {/* 3. Popular Articles Ranking (1..5 with rank badge) */}
-      <section className="bg-white border border-[#E5E5E0] rounded-[4px] p-5">
+      {/* 3. Stylish Editorial Ranking (01..05 Serif Numerals) */}
+      <section className="rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
         <h2 className="widget-heading">よく読まれている記事</h2>
-        <ol className="space-y-3.5">
+        <ol className="divide-y divide-[#F0ECE4]">
           {popularPosts.slice(0, 5).map((post, i) => (
-            <li key={post.slug} className="border-b border-[#F1F1ED] pb-3 last:border-b-0 last:pb-0">
-              <Link
-                href={`/${post.slug}`}
-                className="group flex items-start gap-2.5"
-              >
-                <div className="relative w-[84px] aspect-[16/9] shrink-0 overflow-hidden rounded-[2px] bg-[#EFEFED]">
-                  <img
-                    src={post.eyecatch}
-                    alt={post.title}
-                    width={168}
-                    height={95}
-                    loading="lazy"
-                    className="h-full w-full object-cover group-hover:opacity-90 transition-opacity"
-                  />
-                  <span
-                    className="absolute top-0 left-0 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
-                    style={{
-                      backgroundColor: i === 0 ? '#B45309' : i === 1 ? '#475569' : i === 2 ? '#78716C' : '#1E3A5F',
-                    }}
-                  >
-                    {i + 1}
-                  </span>
-                </div>
-                <span
-                  className={`text-xs leading-snug font-medium group-hover:text-[#1E3A5F] group-hover:underline line-clamp-3 ${
-                    currentSlug === post.slug ? 'font-bold text-[#1E3A5F]' : 'text-[#2B2B2B]'
-                  }`}
-                >
-                  {post.title}
+            <li key={post.slug} className="py-3 first:pt-0 last:pb-0">
+              <Link href={`/${post.slug}`} className="group flex items-start gap-3">
+                <span className="font-serif text-lg font-bold leading-none text-[#9A6B42]/80 w-6 shrink-0 pt-0.5">
+                  0{i + 1}
                 </span>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={`text-xs leading-[1.6] font-medium group-hover:text-[#9A6B42] transition-colors line-clamp-2 ${
+                      currentSlug === post.slug ? 'font-bold text-[#9A6B42]' : 'text-[#24201C]'
+                    }`}
+                  >
+                    {post.title}
+                  </p>
+                  <p className="mt-1 text-[10.5px] text-[#8A8176] truncate">{post.bookTitle}</p>
+                </div>
               </Link>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* 4. Category List with Counts */}
-      <section className="bg-white border border-[#E5E5E0] rounded-[4px] p-5">
+      {/* 4. Category List */}
+      <section className="rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
         <h2 className="widget-heading">カテゴリ</h2>
-        <ul className="divide-y divide-[#F1F1ED] text-[13px]">
+        <ul className="divide-y divide-[#F0ECE4] text-[13px]">
           {Object.values(CATEGORIES).map((cat) => {
             const count = allPosts.filter((p) => p.category === cat.id).length;
             return (
               <li key={cat.id}>
                 <Link
                   href={`/category/${cat.id}`}
-                  className="py-2 flex items-center justify-between text-[#333333] hover:text-[#1E3A5F] group"
+                  className="py-2.5 flex items-center justify-between text-[#4A443D] hover:text-[#9A6B42] transition-colors"
                 >
-                  <span className="group-hover:underline">{cat.name}</span>
-                  <span className="text-[11px] text-[#767676] bg-[#F3F4F6] px-2 py-0.5 rounded-sm">
-                    {count}
-                  </span>
+                  <span>{cat.name}</span>
+                  <span className="text-[11px] font-serif text-[#8A8176]">{count}</span>
                 </Link>
               </li>
             );
@@ -130,14 +114,14 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
         </ul>
       </section>
 
-      {/* 5. Sticky Article TOC on article pages */}
+      {/* 5. Sticky Article TOC */}
       {toc && toc.length >= 2 ? (
-        <section className="hidden lg:block sticky top-5 bg-white border border-[#E5E5E0] rounded-[4px] p-5">
+        <section className="hidden lg:block sticky top-28 rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
           <h2 className="widget-heading">この記事の目次</h2>
-          <ol className="space-y-2 text-xs text-[#4B5563] list-decimal list-inside">
+          <ol className="space-y-2 text-xs text-[#5A534A] list-decimal list-inside">
             {toc.map((item) => (
-              <li key={item.id} className="leading-snug">
-                <a href={`#${item.id}`} className="hover:text-[#1E3A5F] hover:underline">
+              <li key={item.id} className="leading-relaxed">
+                <a href={`#${item.id}`} className="hover:text-[#9A6B42] transition-colors">
                   {item.text}
                 </a>
               </li>
@@ -146,15 +130,20 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
         </section>
       ) : null}
 
-      {/* 6. Understated BookWorm Main Site Link */}
-      <section className="bg-[#FAF8F4] border border-[#DFDBD2] rounded-[4px] p-4">
-        <p className="text-[11px] font-bold text-[#1E3A5F]">姉妹サイト・BookWorm本館</p>
-        <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
-          漱石・太宰・芥川など青空文庫の名作を、1行ずつの注釈＆考察つきで無料公開しています。
+      {/* 6. Understated BookWorm Literary Banner */}
+      <section className="rounded-xl border border-[#E2D9C9] bg-[#24201C] p-5 text-[#FAF8F4]">
+        <p className="text-[10px] tracking-[0.2em] uppercase text-[#D6B186] font-semibold">
+          BOOKWORM ARCHIVE
+        </p>
+        <p className="mt-1.5 font-serif text-sm font-bold leading-snug">
+          漱石・太宰・芥川の名作を、1行ずつ味わう。
+        </p>
+        <p className="mt-2 text-xs leading-relaxed text-[#D3CCC2]">
+          BookWorm 本館では青空文庫の名作を行単位の注釈・考察つきで無料公開しています。
         </p>
         <a
           href={`${SITE_CONFIG.siteOrigin}/jp`}
-          className="mt-2.5 inline-block text-xs font-bold text-[#1E3A5F] underline hover:opacity-80"
+          className="mt-3.5 inline-flex items-center gap-1 text-xs font-medium text-[#E8C9A1] hover:underline"
         >
           BookWorm本館を開く ↗
         </a>

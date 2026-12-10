@@ -27,37 +27,43 @@ export function SidebarSearchBox({ posts }: { posts: SearchPostItem[] }) {
       <label htmlFor="blog-sidebar-search" className="sr-only">
         キーワードで記事を検索
       </label>
-      <div className="flex">
+      <div className="relative">
         <input
           id="blog-sidebar-search"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="書籍名・悩みで検索（例：睡眠、習慣）"
-          className="w-full min-w-0 rounded-l-[3px] border border-[#D4D4CE] bg-[#FAFAF8] px-3 py-2 text-xs text-[#222222] placeholder:text-[#888888] focus:border-[#1E3A5F] focus:bg-white focus:outline-none"
+          placeholder="書籍名・悩みで検索..."
+          className="w-full rounded-full border border-[#DFD8CC] bg-[#FAF8F4] pl-4 pr-10 py-2.5 text-xs text-[#24201C] placeholder:text-[#9A9084] focus:border-[#9A6B42] focus:bg-white focus:outline-none transition-colors"
         />
-        <span className="inline-flex items-center rounded-r-[3px] border border-l-0 border-[#1E3A5F] bg-[#1E3A5F] px-3 text-xs font-bold text-white select-none">
-          検索
-        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A8176]"
+        >
+          <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+        </svg>
       </div>
 
       {q ? (
-        <div className="mt-2.5 border-t border-[#EFEFED] pt-2">
+        <div className="mt-3 border-t border-[#EFEBE3] pt-2.5">
           {matches.length > 0 ? (
             <ul className="space-y-2 text-xs">
               {matches.slice(0, 6).map((m) => (
                 <li key={m.slug}>
                   <Link
                     href={`/${m.slug}`}
-                    className="block text-[#1E3A5F] hover:underline leading-snug"
+                    className="block text-[#24201C] hover:text-[#9A6B42] transition-colors leading-snug"
                   >
-                    ▸ {m.title}
+                    ・{m.title}
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-[#767676]">「{query}」に一致する記事が見つかりませんでした。</p>
+            <p className="text-xs text-[#8A8176]">「{query}」に一致する記事はありませんでした。</p>
           )}
         </div>
       ) : null}

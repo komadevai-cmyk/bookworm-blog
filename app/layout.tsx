@@ -82,7 +82,7 @@ export default function RootLayout({
           </>
         ) : null}
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F5F5F3] text-[#222222] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#24201C] antialiased">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

@@ -6,21 +6,20 @@
   color-scheme: light;
   --font-sans-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
   --font-serif-jp: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
-  --blog-bg: #F5F5F3;
-  --blog-surface: #FFFFFF;
-  --blog-ink: #222222;
-  --blog-ink-soft: #4B5563;
-  --blog-muted: #767676;
-  --blog-navy: #1E3A5F;
-  --blog-navy-dark: #152943;
-  --blog-accent: #B45309;
-  --blog-border: #E5E5E0;
+  --editorial-bg: #F7F5F0;
+  --editorial-surface: #FFFFFF;
+  --editorial-ink: #24201C;
+  --editorial-soft: #5A534A;
+  --editorial-muted: #8A8176;
+  --editorial-accent: #9A6B42;
+  --editorial-accent-dark: #7A5230;
+  --editorial-border: #E8E3D9;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--blog-bg);
-  color: var(--blog-ink);
+  background-color: var(--editorial-bg);
+  color: var(--editorial-ink);
 }
 
 body {
@@ -28,12 +27,12 @@ body {
   line-height: 1.85;
   text-align: start;
   overflow-x: clip;
-  background-color: var(--blog-bg);
-  color: var(--blog-ink);
+  background-color: var(--editorial-bg);
+  color: var(--editorial-ink);
 }
 
 :target {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 5rem;
 }
 
 h1, h2, h3 {
@@ -41,58 +40,61 @@ h1, h2, h3 {
   overflow-wrap: anywhere;
 }
 
-/* Classic Japanese blog article prose (SWELL / note inspired clean readability) */
+/* Refined Japanese editorial article typography */
 .blog-prose {
-  font-size: clamp(0.98rem, 0.95rem + 0.16vw, 1.04rem);
-  line-height: 1.95;
-  color: #2B2B2B;
+  font-size: clamp(0.98rem, 0.95rem + 0.15vw, 1.04rem);
+  line-height: 1.98;
+  color: #2B2621;
   overflow-wrap: anywhere;
 }
 
 .blog-prose p {
   text-wrap: pretty;
-  margin-block: 1.25em;
+  margin-block: 1.3em;
 }
 
 .blog-prose h2 {
-  font-size: clamp(1.18rem, 1.08rem + 0.42vw, 1.38rem);
-  line-height: 1.45;
+  font-family: var(--font-serif-jp);
+  font-size: clamp(1.2rem, 1.08rem + 0.44vw, 1.42rem);
+  line-height: 1.48;
   font-weight: 700;
-  color: #1A202C;
-  background: #F4F6F9;
-  border-left: 5px solid #1E3A5F;
-  padding: 0.7rem 1rem;
-  border-radius: 2px;
-  margin-top: 2.5rem;
-  margin-bottom: 1.15rem;
+  color: #1F1B17;
+  background: #FAF8F4;
+  border-left: 4px solid #9A6B42;
+  padding: 0.78rem 1.1rem;
+  border-radius: 0 6px 6px 0;
+  margin-top: 2.6rem;
+  margin-bottom: 1.2rem;
 }
 
 .blog-prose h3 {
-  font-size: clamp(1.05rem, 1rem + 0.22vw, 1.16rem);
+  font-size: clamp(1.06rem, 1rem + 0.22vw, 1.16rem);
   line-height: 1.5;
   font-weight: 700;
-  color: #1E3A5F;
-  border-bottom: 2px solid #E2E8F0;
-  padding-bottom: 0.35rem;
-  margin-top: 2rem;
+  color: #2C2520;
+  border-bottom: 1px solid #E5DFD3;
+  padding-bottom: 0.4rem;
+  margin-top: 2.1rem;
   margin-bottom: 0.9rem;
 }
 
 .blog-prose a {
-  color: #1D4ED8;
+  color: #8C5A2B;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: rgba(140, 90, 43, 0.45);
+  text-underline-offset: 4px;
+  font-weight: 500;
 }
 
 .blog-prose a:hover {
-  color: #1E3A5F;
-  opacity: 0.85;
+  color: #24201C;
+  text-decoration-color: #24201C;
 }
 
 .blog-prose ul,
 .blog-prose ol {
-  margin-block: 1.1rem;
-  padding-left: 1.4rem;
+  margin-block: 1.15rem;
+  padding-left: 1.45rem;
 }
 
 .blog-prose ul {
@@ -120,49 +122,59 @@ h1, h2, h3 {
 
 .blog-prose hr {
   border: none;
-  border-top: 1px dashed #D8D8D2;
-  margin-block: 2.2rem;
+  border-top: 1px solid #E8E3D9;
+  margin-block: 2.4rem;
 }
 
-/* Classic Japanese blog speech bubble pointer */
+/* Warm Japanese editorial speech bubble */
 .kohai-bubble {
   position: relative;
-  background: #F8F9FA;
-  border: 1px solid #DDE3EA;
-  border-radius: 8px;
+  background: #FAF8F4;
+  border: 1px solid #E6E0D5;
+  border-radius: 12px;
 }
 
 .kohai-bubble::before {
   content: '';
   position: absolute;
-  left: -8px;
-  top: 18px;
-  width: 14px;
-  height: 14px;
-  background: #F8F9FA;
-  border-left: 1px solid #DDE3EA;
-  border-bottom: 1px solid #DDE3EA;
+  left: -7px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: #FAF8F4;
+  border-left: 1px solid #E6E0D5;
+  border-bottom: 1px solid #E6E0D5;
   transform: rotate(45deg);
 }
 
-/* Sidebar widget heading bar (classic Japanese WP blog look) */
+/* Stylish refined editorial sidebar heading */
 .widget-heading {
-  font-size: 0.9rem;
+  font-family: var(--font-serif-jp);
+  font-size: 0.92rem;
   font-weight: 700;
-  color: #1A202C;
-  padding-bottom: 0.55rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 2px solid #1E3A5F;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  letter-spacing: 0.06em;
+  color: #24201C;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #E5DFD3;
+  position: relative;
+}
+
+.widget-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 36px;
+  height: 2px;
+  background: #9A6B42;
 }
 
 /* Native <details> TOC & FAQ styling */
 details.bw-disclosure {
-  border: 1px solid #E2E5E9;
-  border-radius: 4px;
-  background: #FAFAFA;
+  border: 1px solid #E8E3D9;
+  border-radius: 8px;
+  background: #FAF9F6;
 }
 
 details.bw-disclosure > summary {
@@ -170,11 +182,11 @@ details.bw-disclosure > summary {
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1rem;
+  gap: 0.6rem;
+  padding: 0.85rem 1.1rem;
   font-weight: 700;
-  font-size: 0.92rem;
-  color: #1E3A5F;
+  font-size: 0.9rem;
+  color: #2C2520;
   line-height: 1.45;
 }
 
@@ -184,11 +196,11 @@ details.bw-disclosure > summary::-webkit-details-marker {
 
 details.bw-disclosure > summary::before {
   content: '';
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
   flex-shrink: 0;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
+  border-right: 1.8px solid #9A6B42;
+  border-bottom: 1.8px solid #9A6B42;
   transform: rotate(-45deg);
   transition: transform 0.2s ease;
 }

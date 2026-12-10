@@ -154,7 +154,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
       : null;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 py-6 sm:py-8">
+    <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-7 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -171,58 +171,57 @@ export default async function BlogArticlePage({ params }: PageProps) {
       ) : null}
 
       {/* Breadcrumb */}
-      <nav aria-label="パンくずリスト" className="mb-4 text-xs text-[#6B7280] flex flex-wrap items-center gap-1.5">
-        <Link href="/" className="hover:text-[#1E3A5F] hover:underline">
+      <nav aria-label="パンくずリスト" className="mb-5 text-xs text-[#8A8176] flex flex-wrap items-center gap-1.5">
+        <Link href="/" className="hover:text-[#9A6B42] transition-colors">
           ホーム
         </Link>
-        <span aria-hidden="true">›</span>
-        <Link href={`/category/${cat.id}`} className="hover:text-[#1E3A5F] hover:underline">
+        <span aria-hidden="true">/</span>
+        <Link href={`/category/${cat.id}`} className="hover:text-[#9A6B42] transition-colors">
           {cat.name}
         </Link>
-        <span aria-hidden="true">›</span>
-        <span className="text-[#4B5563] truncate max-w-[260px] sm:max-w-md">{post.bookTitle}</span>
+        <span aria-hidden="true">/</span>
+        <span className="text-[#5A534A] truncate max-w-[260px] sm:max-w-md">{post.bookTitle}</span>
       </nav>
 
-      {/* Authentic 2-Column Japanese Blog Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-7 items-start">
+      {/* Stylish 2-Column Editorial Article Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-9 items-start">
         <div className="min-w-0">
-          <article className="bg-white border border-[#E5E5E0] rounded-[4px] p-5 sm:p-8">
+          <article className="rounded-2xl border border-[#E8E3D9] bg-white p-5 sm:p-9 shadow-[0_2px_14px_rgba(36,32,28,0.03)]">
             {/* Category label + dates */}
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
               <Link
                 href={`/category/${cat.id}`}
-                className="px-2.5 py-0.5 font-bold text-white rounded-[2px]"
-                style={{ backgroundColor: cat.accent }}
+                className="rounded-full bg-[#FAF5EC] border border-[#E6D7BE] px-3 py-0.5 font-bold text-[#9A6B42]"
               >
                 {cat.name}
               </Link>
-              <time dateTime={post.publishedAt} className="text-[#767676]">
+              <time dateTime={post.publishedAt} className="text-[#8A8176]">
                 公開：{formatJpDate(post.publishedAt)}
               </time>
               {post.updatedAt && post.updatedAt !== post.publishedAt ? (
-                <time dateTime={post.updatedAt} className="text-[#767676]">
+                <time dateTime={post.updatedAt} className="text-[#8A8176]">
                   ／ 更新：{formatJpDate(post.updatedAt)}
                 </time>
               ) : null}
-              <span className="text-[#767676]">・約{post.readingMinutes}分で読めます</span>
+              <span className="text-[#8A8176]">・約{post.readingMinutes}分</span>
             </div>
 
             {/* Single H1 */}
-            <h1 className="mt-3.5 text-[clamp(1.38rem,1.08rem+1.4vw,1.88rem)] font-bold leading-[1.42] text-[#1A1A1A]">
+            <h1 className="mt-4 font-serif text-[clamp(1.4rem,1.1rem+1.45vw,1.95rem)] font-bold leading-[1.45] text-[#24201C]">
               {post.title}
             </h1>
 
             {/* Quiet PR & book reference line */}
-            <div className="mt-3 pb-3.5 border-b border-[#EFEFED] flex flex-wrap items-center justify-between gap-2 text-xs text-[#666666]">
+            <div className="mt-3.5 pb-4 border-b border-[#EFEBE3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E665C]">
               <span>
-                取り上げる本：<strong className="text-[#222222]">{post.bookTitle}</strong>
+                取り上げる本：<strong className="text-[#24201C]">{post.bookTitle}</strong>
                 {post.bookAuthor ? `（${post.bookAuthor}）` : ''}
               </span>
-              <span className="text-[11px] text-[#888888]">※本記事はプロモーションを含みます</span>
+              <span className="text-[11px] text-[#9A9084]">※本記事はプロモーションを含みます</span>
             </div>
 
-            {/* Bright Editorial 1200x675 Eyecatch */}
-            <figure className="mt-5 overflow-hidden rounded-[3px] border border-[#E5E5E0] bg-[#F4EFE6]">
+            {/* Editorial 1200x675 Cover */}
+            <figure className="mt-6 overflow-hidden rounded-xl border border-[#E8E3D9] bg-[#ECE7DD]">
               <img
                 src={post.eyecatch}
                 alt={post.eyecatchAlt || post.title}
@@ -233,25 +232,25 @@ export default async function BlogArticlePage({ params }: PageProps) {
               />
             </figure>
 
-            {/* Authentic Japanese Blog Speech Bubble (吹き出し) */}
-            <div className="mt-6 flex items-start gap-4">
+            {/* Cat Speech Bubble */}
+            <div className="mt-7 flex items-start gap-4">
               <div className="flex flex-col items-center shrink-0">
-                <KohaiAvatar size={56} />
-                <span className="mt-1 text-[10px] text-[#767676] font-medium">後輩</span>
+                <KohaiAvatar size={58} />
+                <span className="mt-1.5 text-[10px] text-[#8A8176] font-medium">後輩</span>
               </div>
-              <div className="kohai-bubble flex-1 px-4 py-3 text-sm leading-relaxed text-[#2B2B2B]">
+              <div className="kohai-bubble flex-1 px-4 py-3.5 text-sm leading-[1.85] text-[#2B2621]">
                 {post.kohaiLeadQuote}
               </div>
             </div>
 
             {/* Native collapsible TOC */}
             {toc.length >= 2 ? (
-              <details className="bw-disclosure mt-6" open>
+              <details className="bw-disclosure mt-7" open>
                 <summary>この記事の目次</summary>
-                <ol className="px-6 pb-4 pt-1 space-y-1.5 text-[13px] text-[#4B5563] list-decimal list-inside">
+                <ol className="px-6 pb-4 pt-1 space-y-2 text-[13px] text-[#5A534A] list-decimal list-inside">
                   {toc.map((item) => (
                     <li key={item.id}>
-                      <a href={`#${item.id}`} className="hover:text-[#1E3A5F] hover:underline">
+                      <a href={`#${item.id}`} className="hover:text-[#9A6B42] transition-colors">
                         {item.text}
                       </a>
                     </li>
@@ -262,21 +261,21 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
             {/* Main Prose */}
             <div
-              className="blog-prose mt-7"
+              className="blog-prose mt-8"
               dangerouslySetInnerHTML={{ __html: html }}
             />
 
             {/* Native <details> FAQ */}
             {post.faq && post.faq.length > 0 ? (
-              <section className="mt-10 pt-6 border-t border-[#EFEFED]" aria-labelledby="faq-heading">
-                <h2 id="faq-heading" className="text-base sm:text-lg font-bold text-[#1A1A1A] mb-4">
+              <section className="mt-12 pt-7 border-t border-[#EFEBE3]" aria-labelledby="faq-heading">
+                <h2 id="faq-heading" className="font-serif text-lg font-bold text-[#24201C] mb-4">
                   よくある質問
                 </h2>
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {post.faq.map((item, idx) => (
                     <details key={idx} className="bw-disclosure">
                       <summary>Q. {item.q}</summary>
-                      <div className="px-5 pb-4 text-sm leading-relaxed text-[#4B5563]">
+                      <div className="px-5 pb-4 text-sm leading-relaxed text-[#5A534A]">
                         {item.a}
                       </div>
                     </details>
@@ -286,25 +285,27 @@ export default async function BlogArticlePage({ params }: PageProps) {
             ) : null}
 
             {/* Author Box */}
-            <div className="mt-10 border-t border-[#E5E5E0] pt-6">
-              <p className="text-xs font-bold text-[#767676] mb-3">この記事を書いた人</p>
-              <div className="flex flex-col sm:flex-row items-start gap-4 bg-[#FAFAF8] border border-[#E5E5E0] rounded-[4px] p-4">
-                <KohaiAvatar size={64} />
+            <div className="mt-12 border-t border-[#EFEBE3] pt-7">
+              <p className="text-[11px] tracking-[0.12em] uppercase text-[#9A6B42] font-bold mb-3">
+                WRITTEN BY
+              </p>
+              <div className="flex flex-col sm:flex-row items-start gap-4 rounded-xl border border-[#E8E3D9] bg-[#FAF8F4] p-5">
+                <KohaiAvatar size={68} />
                 <div className="min-w-0">
-                  <p className="font-bold text-sm text-[#1A1A1A]">
+                  <p className="font-serif font-bold text-base text-[#24201C]">
                     {SITE_CONFIG.authorName}
-                    <span className="ml-2 text-xs font-normal text-[#767676]">
-                      （BookWorm 編集部）
+                    <span className="ml-2 font-sans text-xs font-normal text-[#8A8176]">
+                      BookWorm 編集部
                     </span>
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+                  <p className="mt-2 text-xs leading-[1.85] text-[#5A534A]">
                     {SITE_CONFIG.authorBio}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-4 text-xs font-bold">
-                    <Link href="/about" className="text-[#1E3A5F] hover:underline">
-                      編集方針・未購入本ポリシー »
+                  <div className="mt-3 flex flex-wrap gap-4 text-xs font-medium">
+                    <Link href="/about" className="text-[#9A6B42] hover:underline">
+                      編集方針・未購入本ポリシー →
                     </Link>
-                    <a href={`${SITE_CONFIG.siteOrigin}/jp`} className="text-[#4B5563] hover:underline">
+                    <a href={`${SITE_CONFIG.siteOrigin}/jp`} className="text-[#5A534A] hover:underline">
                       BookWorm 本館を見る ↗
                     </a>
                   </div>
@@ -315,11 +316,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
           {/* Related Articles */}
           {related.length > 0 ? (
-            <section className="mt-7 bg-white border border-[#E5E5E0] rounded-[4px] p-5 sm:p-6" aria-labelledby="related-heading">
+            <section className="mt-9" aria-labelledby="related-heading">
               <h2 id="related-heading" className="widget-heading">
                 あわせて読みたい記事
               </h2>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 {related.map((rp) => (
                   <PostCard key={rp.slug} post={rp} />
                 ))}
