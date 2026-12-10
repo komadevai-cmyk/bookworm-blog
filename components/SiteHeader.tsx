@@ -418,8 +418,8 @@ export function SiteHeader({ basketballSlugs = [], menuData = {} }: SiteHeaderPr
             <div
               className={`bw-mega-panel mx-auto max-w-[1140px] rounded-2xl border p-5 sm:p-6 ${
                 isPanelDark
-                  ? 'border-white/15 bg-[#0D1322]/98 text-slate-100 shadow-[0_22px_54px_rgba(0,0,0,0.65)] backdrop-blur-xl'
-                  : 'border-[#E5DEC9] bg-white/98 text-[#24201C] shadow-[0_20px_48px_rgba(36,32,28,0.14)] backdrop-blur-xl'
+                  ? 'border-white/15 bg-[#0D1322] text-slate-100 shadow-[0_24px_60px_rgba(0,0,0,0.75)]'
+                  : 'border-[#E5DEC9] bg-white text-[#24201C] shadow-[0_22px_52px_rgba(36,32,28,0.18)]'
               }`}
             >
               {openCatId === 'basketball' && activeMenuInfo.subGenres ? (

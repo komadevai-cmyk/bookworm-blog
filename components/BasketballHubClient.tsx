@@ -1,12 +1,28 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { type SportSubGenre } from '@/lib/posts';
 import { KohaiAvatar } from './KohaiAvatar';
 import { YouTubeShowcaseSection } from './YouTubeShowcaseSection';
 
 export type { SportSubGenre };
+
+const VALID_GENRES = new Set(['all', 'watching', 'shoes', 'minibus', 'goods']);
+
+function GenreQuerySync({ onSelect }: { onSelect: (g: 'all' | SportSubGenre, shouldScroll: boolean) => void }) {
+  const searchParams = useSearchParams();
+  const genreParam = searchParams.get('genre');
+
+  useEffect(() => {
+    if (genreParam && VALID_GENRES.has(genreParam)) {
+      onSelect(genreParam as 'all' | SportSubGenre, genreParam !== 'all');
+    }
+  }, [genreParam, onSelect]);
+
+  return null;
+}
 
 export interface BasketballCardItem {
   slug: string;
@@ -67,44 +83,29 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(60);
 
-  // Sync sub-genre tab with ?genre= query parameter & header dropdown deep-links
-  useEffect(() => {
-    const validTabs = new Set(['all', 'watching', 'shoes', 'minibus', 'goods']);
-    const applyFromUrl = () => {
-      const params = new URLSearchParams(window.location.search);
-      const g = params.get('genre');
-      if (g && validTabs.has(g)) {
-        setActiveTab(g as 'all' | SportSubGenre);
+  const selectGenre = useCallback((g: 'all' | SportSubGenre, shouldScroll: boolean) => {
+    setActiveTab(g);
+    if (shouldScroll) {
+      window.setTimeout(() => {
         const anchor = document.getElementById('hub-filter-bar');
-        if (anchor && g !== 'all') {
-          window.requestAnimationFrame(() => {
-            anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        }
-      } else {
-        setActiveTab('all');
-      }
-    };
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }, []);
+
+  // Sync when already on /category/basketball and user clicks header sub-genre link
+  useEffect(() => {
     const onCustomGenre = (ev: Event) => {
       const detail = (ev as CustomEvent<string>).detail;
-      if (detail && validTabs.has(detail)) {
-        setActiveTab(detail as 'all' | SportSubGenre);
-        const anchor = document.getElementById('hub-filter-bar');
-        if (anchor) {
-          window.requestAnimationFrame(() => {
-            anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        }
+      if (detail && VALID_GENRES.has(detail)) {
+        selectGenre(detail as 'all' | SportSubGenre, detail !== 'all');
       }
     };
-    applyFromUrl();
-    window.addEventListener('popstate', applyFromUrl);
     window.addEventListener('bw:select-bball-genre', onCustomGenre);
     return () => {
-      window.removeEventListener('popstate', applyFromUrl);
       window.removeEventListener('bw:select-bball-genre', onCustomGenre);
     };
-  }, []);
+  }, [selectGenre]);
 
   const bySlug = useMemo(() => new Map(posts.map((p) => [p.slug, p])), [posts]);
   const spotlightPost = bySlug.get('nba-how-to-watch-japan-guide') || posts[0] || null;
@@ -143,6 +144,9 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
 
   return (
     <div className="relative bg-[#0B1120] text-slate-100 overflow-x-clip">
+      <Suspense fallback={null}>
+        <GenreQuerySync onSelect={selectGenre} />
+      </Suspense>
       {/* Subtle Arena Spotlight + Half-Court Architectural Blueprint Lines */}
       <div
         aria-hidden="true"
