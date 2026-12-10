@@ -118,13 +118,13 @@ export function SiteHeader() {
             : 'border-b border-[#E6E0D5] bg-white/95 backdrop-blur-sm'
         }`}
       >
-        <div className="mx-auto max-w-[1140px] px-3 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="mx-auto max-w-[1180px] px-3 sm:px-5 h-12 flex items-center justify-between gap-2 sm:gap-3">
           {/* Merged Compact Brand */}
           <div
             aria-hidden={!compact}
             className={`shrink-0 overflow-hidden transition-all duration-200 motion-reduce:transition-none flex items-center ${
               compact
-                ? `max-w-[212px] sm:max-w-[260px] opacity-100 translate-y-0 pr-2.5 border-r ${
+                ? `max-w-[205px] sm:max-w-[235px] opacity-100 translate-y-0 pr-2.5 border-r ${
                     isBasketball ? 'border-white/15' : 'border-[#E5DFD3]'
                   }`
                 : 'max-w-0 opacity-0 -translate-y-1 pointer-events-none pr-0 border-r-0'
@@ -136,11 +136,11 @@ export function SiteHeader() {
               className="flex items-center gap-2 whitespace-nowrap group"
             >
               <KohaiAvatar
-                size={28}
-                className={`w-7 h-7 border ${isBasketball ? 'border-[#F97316]/80' : ''}`}
+                size={26}
+                className={`w-6 h-6 sm:w-7 sm:h-7 border ${isBasketball ? 'border-[#F97316]/80' : ''}`}
               />
               <span
-                className={`text-[12px] sm:text-[14px] font-bold transition-colors ${
+                className={`text-[12px] sm:text-[13px] font-bold transition-colors ${
                   isBasketball
                     ? 'font-sans text-white group-hover:text-[#FB923C]'
                     : 'font-serif text-[#24201C] group-hover:text-[#9A6B42]'
@@ -154,13 +154,13 @@ export function SiteHeader() {
           {/* Primary Horizontal Navigation */}
           <nav
             aria-label="グローバルナビゲーション"
-            className={`min-w-0 flex-1 flex items-center gap-0.5 sm:gap-1.5 overflow-x-auto no-scrollbar text-[12px] sm:text-[13px] ${
-              isBasketball ? 'text-slate-300' : 'text-[#5A534A]'
-            }`}
+            className={`min-w-0 flex-1 flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar text-[12px] ${
+              compact ? 'sm:text-[12px]' : 'sm:text-[13px]'
+            } ${isBasketball ? 'text-slate-300' : 'text-[#5A534A]'}`}
           >
             <Link
               href="/"
-              className={`shrink-0 px-2.5 sm:px-3 h-12 inline-flex items-center font-medium border-b-2 border-transparent transition-colors ${
+              className={`shrink-0 ${compact ? 'px-2 sm:px-2' : 'px-2.5 sm:px-3'} h-12 inline-flex items-center font-medium border-b-2 border-transparent transition-colors ${
                 isBasketball
                   ? 'hover:text-white hover:border-[#F97316]'
                   : 'hover:text-[#24201C] hover:border-[#9A6B42]'
@@ -174,7 +174,7 @@ export function SiteHeader() {
                 <Link
                   key={cat.id}
                   href={`/category/${cat.id}`}
-                  className={`shrink-0 px-2.5 sm:px-3 h-12 inline-flex items-center font-medium border-b-2 transition-colors ${
+                  className={`shrink-0 ${compact ? 'px-2 sm:px-2' : 'px-2.5 sm:px-3'} h-12 inline-flex items-center font-medium border-b-2 transition-colors ${
                     isBasketball
                       ? active
                         ? 'text-[#FB923C] font-bold border-[#F97316]'
@@ -190,7 +190,7 @@ export function SiteHeader() {
             })}
             <Link
               href="/about"
-              className={`shrink-0 px-2.5 sm:px-3 h-12 inline-flex items-center font-medium border-b-2 border-transparent transition-colors ${
+              className={`shrink-0 ${compact ? 'px-2 sm:px-2' : 'px-2.5 sm:px-3'} h-12 inline-flex items-center font-medium border-b-2 border-transparent transition-colors ${
                 isBasketball
                   ? 'hover:text-white hover:border-[#F97316]'
                   : 'hover:text-[#24201C] hover:border-[#9A6B42]'

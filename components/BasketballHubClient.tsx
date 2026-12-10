@@ -185,7 +185,7 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
               {/* Left 7-Col Lead Spotlight */}
               <article className="sport-card lg:col-span-7 group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111827] hover:border-[#F97316]/60 shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all">
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0F172A]">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#0F172A]">
                   <img
                     src={spotlightPost.eyecatch}
                     alt={spotlightPost.eyecatchAlt}
@@ -194,13 +194,13 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
                     fetchPriority="high"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute top-3 left-3 font-sport tracking-[0.14em] text-[11px] uppercase rounded-md bg-[#F97316] text-[#0B1120] font-bold px-2.5 py-1 shadow-lg">
-                    SPOTLIGHT PICK
-                  </span>
                 </div>
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2.5 text-[11px] text-slate-400">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                      <span className="font-sport tracking-[0.14em] text-[10px] uppercase rounded bg-[#F97316] text-[#0B1120] font-bold px-2 py-0.5">
+                        SPOTLIGHT PICK
+                      </span>
                       <span className="font-sport tracking-[0.12em] uppercase text-[#FB923C] font-bold">
                         {BADGE_STYLES[spotlightPost.subGenre].label}
                       </span>
@@ -235,7 +235,7 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
                       key={pick.slug}
                       className="sport-card group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111827] hover:border-[#F97316]/60 shadow-[0_8px_28px_rgba(0,0,0,0.35)] transition-all"
                     >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0F172A]">
+                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#0F172A]">
                         <img
                           src={pick.eyecatch}
                           alt={pick.eyecatchAlt}
@@ -243,13 +243,13 @@ export function BasketballHubClient({ posts }: BasketballHubClientProps) {
                           height={675}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
-                        <span className="absolute top-2.5 left-2.5 font-sport tracking-[0.14em] text-[10px] uppercase rounded bg-[#0B1120]/85 border border-white/15 text-[#FB923C] px-2 py-0.5 backdrop-blur-sm">
-                          PICK 0{idx + 2}
-                        </span>
                       </div>
                       <div className="p-4 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                            <span className="font-sport tracking-[0.12em] text-[10px] uppercase rounded border border-[#F97316]/40 bg-[#F97316]/15 text-[#FB923C] px-1.5 py-0.5 font-bold">
+                              PICK 0{idx + 2}
+                            </span>
                             <span className={`font-sport tracking-[0.1em] font-bold ${st.text}`}>
                               {st.label}
                             </span>

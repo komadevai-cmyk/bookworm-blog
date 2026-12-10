@@ -42,11 +42,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function classifyBasketballSubGenre(post: BlogPost): { id: SportSubGenre; label: string } {
   const hay = `${post.slug} ${post.title} ${post.bookTitle} ${(post.tags || []).join(' ')}`.toLowerCase();
-  if (/minibus|ミニバス|子供|子ども|ジュニア|食事|プロテイン|練習後/.test(hay)) {
+  if (post.slug.startsWith('minibus-')) {
     return { id: 'minibus', label: 'ミニバス育成' };
   }
   if (/バッシュ|シューズ|インソール|ソックス|靴下|リュック|ケイジャー|ルカ|backpack|shoe/.test(hay)) {
     return { id: 'shoes', label: 'バッシュ・ギア' };
+  }
+  if (/ミニバス|子供|子ども|ジュニア|食事|プロテイン|練習後/.test(hay)) {
+    return { id: 'minibus', label: 'ミニバス育成' };
   }
   if (/ユニフォーム|ジャージ|グッズ|偽物|ギフト|プレゼント|八村|レブロン|uniform|goods/.test(hay)) {
     return { id: 'goods', label: 'ユニフォーム・グッズ' };
