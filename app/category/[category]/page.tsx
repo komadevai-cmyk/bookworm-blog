@@ -33,10 +33,49 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { category } = await params;
   if (!CATEGORIES[category]) return {};
   const cat = getCategoryMeta(category);
+  const posts = getPostsByCategory(category);
+  const url = canonicalBlogUrl(`/category/${cat.id}`);
+  const title =
+    category === 'basketball'
+      ? 'NBA観戦・バッシュ・ミニバス比較ハブ｜バスケ記事まとめ'
+      : `${cat.name}の記事一覧`;
+  const description =
+    category === 'basketball'
+      ? '2026-27 NBA視聴方法・プロジェクター比較・バッシュ・ミニバス育成ギア・正規品ユニフォームまで、買って後悔しない選び方だけを本音で検証まとめ。'
+      : cat.description;
+  const rawImg =
+    category === 'basketball'
+      ? posts.find((p) => p.slug === 'nba-how-to-watch-japan-guide')?.eyecatch ||
+        '/blog/images/eyecatch/bball-nba-how-to-watch-japan-guide.png'
+      : posts[0]?.eyecatch || '/blog/images/eyecatch/thumb-work-books-7-guide.png';
+  const ogImage = `https://bookwormlit.com${rawImg}`;
+
   return {
-    title: category === 'basketball' ? 'バスケ・NBA ギア＆観戦ハブ' : `${cat.name}の記事一覧`,
-    description: cat.description,
-    alternates: { canonical: canonicalBlogUrl(`/category/${cat.id}`) },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      locale: 'ja_JP',
+      url,
+      title,
+      description,
+      siteName: '不細工ハーフ後輩のブログ（BookWorm）',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 675,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 
