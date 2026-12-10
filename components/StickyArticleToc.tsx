@@ -34,26 +34,7 @@ export function StickyArticleToc({ toc, theme = 'editorial' }: StickyArticleTocP
     };
 
     const computeActive = () => {
-      const supportsNative =
-        typeof CSS !== 'undefined' &&
-        typeof CSS.supports === 'function' &&
-        CSS.supports('scroll-target-group: auto');
-
-      if (supportsNative) {
-        try {
-          const nativeCurrent = navEl.querySelector<HTMLAnchorElement>('a:target-current');
-          const nativeHref = nativeCurrent?.getAttribute('href');
-          if (nativeHref && nativeHref.startsWith('#')) {
-            const nid = nativeHref.slice(1);
-            if (nid !== activeId) applyActive(nid);
-            return;
-          }
-        } catch {
-          // Fall back to heading position tracking if selector unsupported
-        }
-      }
-
-      const threshold = 130;
+      const threshold = 140;
       let current = headings[0].id;
       for (const h of headings) {
         if (h.getBoundingClientRect().top <= threshold) {

@@ -89,10 +89,6 @@ h1, h2, h3 {
 }
 
 /* Scrollspy highlight for sticky article TOC */
-.bw-toc-scrollspy {
-  scroll-target-group: auto;
-}
-
 .bw-toc-light a.target-current,
 .bw-toc-light a[aria-current='true'] {
   color: #7A5230;
