@@ -116,7 +116,7 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
 
       {/* 5. Sticky Article TOC */}
       {toc && toc.length >= 2 ? (
-        <section className="hidden lg:block sticky top-28 rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
+        <section className="hidden lg:block sticky top-16 rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
           <h2 className="widget-heading">この記事の目次</h2>
           <ol className="space-y-2 text-xs text-[#5A534A] list-decimal list-inside">
             {toc.map((item) => (

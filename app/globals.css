@@ -18,8 +18,17 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
   background-color: var(--editorial-bg);
   color: var(--editorial-ink);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 body {
