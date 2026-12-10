@@ -48,7 +48,7 @@ export default function BlogHomePage() {
     '@type': 'Blog',
     name: SITE_CONFIG.blogName,
     description: SITE_CONFIG.description,
-    url: canonicalBlogUrl('/'),
+    url: canonicalBlogUrl(''),
     inLanguage: 'ja',
     publisher: {
       '@type': 'Organization',

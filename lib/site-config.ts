@@ -5,13 +5,13 @@ export const SITE_CONFIG = {
   blogName: '不細工ハーフ後輩のブログ',
   fullTitle: '不細工ハーフ後輩のブログ｜名著から解き明かす仕事とキャリアの視点',
   brandParent: 'BookWorm',
-  tagline: '名著の核心と一次研究を、気取らない後輩目線で明日の仕事に落とし込む実践ブログ。',
+  tagline: '名著の一次情報と論文から、明日の仕事をすこし軽くする視点。',
   description:
-    '名著・ビジネス書の核心と一次研究を「不細工ハーフ後輩」が忖度なしで噛み砕く、BookWorm公式の読書＆仕事術ブログ。',
+    '意識高い系のキラキラ自己啓発はクソだと思うSEが、名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書くブログ。',
   authorName: '不細工ハーフ後輩',
-  authorRole: 'BookWorm 編集部の毒舌＆堅実なリサーチ担当',
+  authorRole: 'SE・読書メモ書き',
   authorBio:
-    '意識高い系のキラキラ自己啓発にアレルギーがある、現場派の後輩キャラ。名著の公開一次情報・国立国会図書館書誌・査読論文だけを武器に「で、明日の職場で何を削って何をやるの？」を本音で整理しています。未購入本は未購入と正直に書き、買わなくていい人はハッキリ止めるのが信条。',
+    '意識高い系のキラキラ自己啓発はクソだと思うSE。名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書いています。',
   adsenseClient:
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-1171893137083541',
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || '',

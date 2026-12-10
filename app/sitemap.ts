@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
-      url: canonicalBlogUrl('/'),
+      url: canonicalBlogUrl(''),
       lastModified: now,
       changeFrequency: 'daily',
       priority: 1.0,

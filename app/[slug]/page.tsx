@@ -109,6 +109,10 @@ export default async function BlogArticlePage({ params }: PageProps) {
       '@type': 'Organization',
       name: SITE_CONFIG.brandParent,
       url: SITE_CONFIG.siteOrigin,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_CONFIG.siteOrigin}/icon.png`,
+      },
     },
   };
 
@@ -295,7 +299,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   <p className="font-serif font-bold text-base text-[#24201C]">
                     {SITE_CONFIG.authorName}
                     <span className="ml-2 font-sans text-xs font-normal text-[#8A8176]">
-                      BookWorm 編集部
+                      SE・読書メモ書き
                     </span>
                   </p>
                   <p className="mt-2 text-xs leading-[1.85] text-[#5A534A]">

@@ -12,8 +12,15 @@ export const metadata: Metadata = {
     template: `%s｜${SITE_CONFIG.blogName}`,
   },
   description: SITE_CONFIG.description,
+  icons: {
+    icon: [
+      { url: '/blog/images/kohai-cat.png', type: 'image/png', sizes: '400x400' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [{ url: '/blog/images/kohai-cat.png', type: 'image/png' }],
+  },
   alternates: {
-    canonical: canonicalBlogUrl('/'),
+    canonical: canonicalBlogUrl(''),
     types: {
       'application/rss+xml': canonicalBlogUrl('/rss.xml'),
     },
@@ -35,7 +42,15 @@ export const metadata: Metadata = {
     siteName: `${SITE_CONFIG.blogName}（${SITE_CONFIG.brandParent}）`,
     title: SITE_CONFIG.fullTitle,
     description: SITE_CONFIG.description,
-    url: canonicalBlogUrl('/'),
+    url: canonicalBlogUrl(''),
+    images: [
+      {
+        url: '/blog/images/eyecatch/thumb-work-books-7-guide.png',
+        width: 1200,
+        height: 675,
+        alt: SITE_CONFIG.fullTitle,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',

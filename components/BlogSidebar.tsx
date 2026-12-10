@@ -43,7 +43,7 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
             読書と現場仕事術のメモ帳
           </p>
           <p className="mt-3 text-xs leading-[1.85] text-[#5A534A] text-left">
-            意識高い系のキラキラ自己啓発がちょっと苦手な現場派の後輩キャラ。名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書いています。
+            意識高い系のキラキラ自己啓発はクソだと思うSE。名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書いています。
           </p>
           <Link
             href="/about"
