@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { CATEGORIES, type CategoryMeta } from './site-config';
@@ -44,6 +45,29 @@ export interface BlogPost {
 }
 
 const POSTS_DIR = path.join(process.cwd(), 'content', 'posts');
+const PUBLIC_DIR = path.join(process.cwd(), 'public');
+const ASSET_HASH_CACHE = new Map<string, string>();
+
+function withAssetVersion(assetUrl: string): string {
+  if (!assetUrl || !assetUrl.startsWith('/blog/images/') || assetUrl.includes('?v=')) {
+    return assetUrl;
+  }
+  const cached = ASSET_HASH_CACHE.get(assetUrl);
+  if (cached) return cached;
+  const relPath = assetUrl.replace(/^\/blog\//, '');
+  const diskPath = path.join(PUBLIC_DIR, relPath);
+  try {
+    if (fs.existsSync(diskPath)) {
+      const hash8 = crypto.createHash('md5').update(fs.readFileSync(diskPath)).digest('hex').slice(0, 8);
+      const versioned = `${assetUrl}?v=${hash8}`;
+      ASSET_HASH_CACHE.set(assetUrl, versioned);
+      return versioned;
+    }
+  } catch {
+    // Fallback cleanly to unversioned URL
+  }
+  return assetUrl;
+}
 
 function stripTags(html: string): string {
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -96,6 +120,9 @@ export function getAllPosts(): BlogPost[] {
       const raw = fs.readFileSync(path.join(POSTS_DIR, file), 'utf-8').replace(/^\uFEFF/, '');
       const parsed = JSON.parse(raw) as BlogPost;
       if (parsed && parsed.slug && parsed.title) {
+        if (parsed.eyecatch) {
+          parsed.eyecatch = withAssetVersion(parsed.eyecatch);
+        }
         posts.push(parsed);
       }
     } catch {
