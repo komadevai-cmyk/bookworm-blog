@@ -81,6 +81,32 @@ h1, h2, h3 {
   border-radius: 0 6px 6px 0;
   margin-top: 2.6rem;
   margin-bottom: 1.2rem;
+  scroll-margin-top: 5rem;
+}
+
+.blog-prose h2:focus {
+  outline: none;
+}
+
+/* Scrollspy highlight for sticky article TOC */
+.bw-toc-scrollspy {
+  scroll-target-group: auto;
+}
+
+.bw-toc-light a.target-current,
+.bw-toc-light a[aria-current='true'] {
+  color: #7A5230;
+  font-weight: 700;
+  border-left-color: #9A6B42;
+  background-color: #FAF5EC;
+}
+
+.bw-toc-dark a.target-current,
+.bw-toc-dark a[aria-current='true'] {
+  color: #FB923C;
+  font-weight: 700;
+  border-left-color: #F97316;
+  background-color: rgba(249, 115, 22, 0.14);
 }
 
 .blog-prose h3 {

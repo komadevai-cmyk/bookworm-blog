@@ -226,8 +226,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
             </Link>
           </div>
 
-          {/* 2-Column Sporty Dark Arena Article Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-8 items-start">
+          {/* 2-Column Sporty Dark Arena Article Layout (stretch right column so sticky TOC tracks full article height) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-8">
             <div className="min-w-0">
               <article className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_14px_42px_rgba(0,0,0,0.45)]">
                 {/* Upper Sporty Dark Arena Header + Cover + Cat Quote + TOC */}
@@ -487,8 +487,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
         <span className="text-[#5A534A] truncate max-w-[260px] sm:max-w-md">{post.bookTitle}</span>
       </nav>
 
-      {/* Stylish 2-Column Editorial Article Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-9 items-start">
+      {/* Stylish 2-Column Editorial Article Layout (stretch right column so sticky TOC tracks full article height) */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-9">
         <div className="min-w-0">
           <article className="rounded-2xl border border-[#E8E3D9] bg-white p-5 sm:p-9 shadow-[0_2px_14px_rgba(36,32,28,0.03)]">
             {/* Category label + dates */}

@@ -147,10 +147,12 @@ export function prepareArticleBody(rawHtml: string): { html: string; toc: TocIte
     }
     // Strip hardcoded legacy Blogger navy border-left inline style so light/dark theme CSS controls H2 cleanly
     const cleanAttrs = attrs.replace(/border-left:\s*[^;"']+;?/gi, '').replace(/color:\s*#0f172a;?/gi, '');
+    const hasTabIndex = /\stabindex=/i.test(cleanAttrs);
+    const focusAttr = hasTabIndex ? '' : ' tabindex="-1"';
     if (existingId) {
-      return `<h2${cleanAttrs}>${inner}</h2>`;
+      return `<h2${cleanAttrs}${focusAttr}>${inner}</h2>`;
     }
-    return `<h2 id="${id}"${cleanAttrs}>${inner}</h2>`;
+    return `<h2 id="${id}"${cleanAttrs}${focusAttr}>${inner}</h2>`;
   });
   return { html, toc, hasInlineFaq };
 }

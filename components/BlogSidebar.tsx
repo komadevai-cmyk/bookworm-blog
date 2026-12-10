@@ -3,6 +3,7 @@ import { CATEGORIES, SITE_CONFIG } from '@/lib/site-config';
 import { type BlogPost, type TocItem } from '@/lib/posts';
 import { KohaiAvatar } from './KohaiAvatar';
 import { SidebarSearchBox } from './SidebarSearchBox';
+import { StickyArticleToc } from './StickyArticleToc';
 
 interface BlogSidebarProps {
   allPosts: BlogPost[];
@@ -30,7 +31,7 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
   }
 
   return (
-    <aside aria-label="サイドバー" className="space-y-7">
+    <aside aria-label="サイドバー" className="flex flex-col gap-7">
       {/* 1. Stylish Cat Profile Card */}
       <section className="overflow-hidden rounded-xl border border-[#E8E3D9] bg-white shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
         <div className="h-14 bg-gradient-to-r from-[#EFE9DE] via-[#F5F0E6] to-[#EAE2D3]" />
@@ -114,23 +115,7 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
         </ul>
       </section>
 
-      {/* 5. Sticky Article TOC */}
-      {toc && toc.length >= 2 ? (
-        <section className="hidden lg:block sticky top-16 rounded-xl border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(36,32,28,0.03)]">
-          <h2 className="widget-heading">この記事の目次</h2>
-          <ol className="space-y-2 text-xs text-[#5A534A] list-decimal list-inside">
-            {toc.map((item) => (
-              <li key={item.id} className="leading-relaxed">
-                <a href={`#${item.id}`} className="hover:text-[#9A6B42] transition-colors">
-                  {item.text}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-
-      {/* 6. Understated BookWorm Literary Banner */}
+      {/* 5. Understated BookWorm Literary Banner */}
       <section className="rounded-xl border border-[#E2D9C9] bg-[#24201C] p-5 text-[#FAF8F4]">
         <p className="text-[10px] tracking-[0.2em] uppercase text-[#D6B186] font-semibold">
           BOOKWORM ARCHIVE
@@ -148,6 +133,9 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
           BookWorm本館を開く ↗
         </a>
       </section>
+
+      {/* 6. Sticky Article TOC (placed last inside full-height aside so it follows all the way down) */}
+      {toc && toc.length >= 2 ? <StickyArticleToc toc={toc} theme="editorial" /> : null}
     </aside>
   );
 }

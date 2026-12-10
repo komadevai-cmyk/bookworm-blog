@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { type SidebarPostSummary, type TocItem } from '@/lib/posts';
 import { KohaiAvatar } from './KohaiAvatar';
+import { StickyArticleToc } from './StickyArticleToc';
 
 interface BasketballArticleSidebarProps {
   basketballPosts: SidebarPostSummary[];
@@ -48,7 +49,7 @@ export function BasketballArticleSidebar({
   }, [basketballPosts, q]);
 
   return (
-    <aside aria-label="バスケ・NBAサイドバー" className="space-y-6">
+    <aside aria-label="バスケ・NBAサイドバー" className="flex flex-col gap-6">
       {/* 1. Sporty Arena Profile Card */}
       <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#111827] shadow-[0_8px_28px_rgba(0,0,0,0.35)]">
         <div className="h-14 bg-gradient-to-r from-[#F97316]/35 via-[#1E293B] to-[#0EA5E9]/25" />
@@ -136,26 +137,7 @@ export function BasketballArticleSidebar({
         </ol>
       </section>
 
-      {/* 4. Sticky Dark Article TOC */}
-      {toc && toc.length >= 2 ? (
-        <section className="hidden lg:block sticky top-16 rounded-2xl border border-white/10 bg-[#111827] p-5 shadow-[0_6px_22px_rgba(0,0,0,0.3)]">
-          <h2 className="font-sport text-xs tracking-[0.16em] uppercase text-[#FB923C] font-bold mb-3 flex items-center gap-2">
-            <span className="inline-block w-1 h-4 rounded-full bg-[#F97316]" />
-            この記事の目次
-          </h2>
-          <ol className="space-y-2 text-xs text-slate-300 list-decimal list-inside">
-            {toc.map((item) => (
-              <li key={item.id} className="leading-relaxed">
-                <a href={`#${item.id}`} className="hover:text-[#FB923C] transition-colors">
-                  {item.text}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-
-      {/* 5. YouTube & X Promo Card */}
+      {/* 4. YouTube & X Promo Card */}
       <section className="rounded-2xl border border-[#F97316]/30 bg-gradient-to-br from-[#1B1822] via-[#141A2C] to-[#0F172A] p-5 text-slate-100">
         <p className="font-sport text-[10px] tracking-[0.2em] uppercase text-[#FB923C] font-bold">
           HOOPPICK VIDEO &amp; X
@@ -185,6 +167,8 @@ export function BasketballArticleSidebar({
           </a>
         </div>
       </section>
+      {/* 5. Sticky Dark Article TOC (placed last inside full-height aside so it follows all the way down) */}
+      {toc && toc.length >= 2 ? <StickyArticleToc toc={toc} theme="basketball" /> : null}
     </aside>
   );
 }
