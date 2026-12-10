@@ -9,6 +9,7 @@
   "category": "decision-thinking",
   "targetAudience": "会社員・ビジネスパーソン",
   "tags": [
+    "思考・仕事術",
     "イシューからはじめよ",
     "優先順位",
     "仕事術",
@@ -33,5 +34,6 @@
       "a": "重要度と緊急度を混ぜず、まず『いつまでに・どこまで求められているか』を1行で確認してから既存タスクと入れ替えるのが現実解です。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/3.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/3.html",
+  "thumbTemplate": "book-editorial"
 }

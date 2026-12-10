@@ -327,6 +327,18 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
                 {/* Lower Sporty Dark Arena Author & Community Footer */}
                 <div className="bg-[#111827] border-t border-white/10 p-5 sm:p-8">
+                  {post.tags && post.tags.length > 0 ? (
+                    <div className="mb-6 flex flex-wrap items-center gap-2" aria-label="記事タグ">
+                      {post.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold text-slate-300"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                   <p className="font-sport text-[11px] tracking-[0.18em] uppercase text-[#FB923C] font-bold mb-3">
                     WRITTEN BY // HOOPPICK
                   </p>
@@ -573,8 +585,22 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </section>
             ) : null}
 
+            {/* Clean Article Tags */}
+            {post.tags && post.tags.length > 0 ? (
+              <div className="mt-10 pt-5 border-t border-[#EFEBE3] flex flex-wrap items-center gap-2" aria-label="記事タグ">
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center rounded-full border border-[#E6E0D5] bg-[#FAF8F4] px-3 py-1 text-[11px] font-medium text-[#5A534A]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
             {/* Author Box */}
-            <div className="mt-12 border-t border-[#EFEBE3] pt-7">
+            <div className="mt-8 border-t border-[#EFEBE3] pt-7">
               <p className="text-[11px] tracking-[0.12em] uppercase text-[#9A6B42] font-bold mb-3">
                 WRITTEN BY
               </p>

@@ -9,6 +9,7 @@
   "category": "communication",
   "targetAudience": "会社員・管理職",
   "tags": [
+    "人間関係・交渉",
     "影響力の武器",
     "断り方",
     "交渉術",
@@ -33,5 +34,6 @@
       "a": "はい。返報性・一貫性・社会的証明など7つの原理は、断る側だけでなくチーム合意や提案設計でも極めて実用的です。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/blog-post_642.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/blog-post_642.html",
+  "thumbTemplate": "book-editorial"
 }

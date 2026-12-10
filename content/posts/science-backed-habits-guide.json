@@ -9,6 +9,7 @@
   "category": "work-habits",
   "targetAudience": "会社員・ビジネスパーソン",
   "tags": [
+    "習慣・行動",
     "すごい習慣大百科",
     "習慣化",
     "時間術",
@@ -33,5 +34,6 @@
       "a": "仕組みの原理を体系的に学びたいなら『複利で伸びる1つの習慣』、場面別の小ワザを辞書的に引きたいなら『すごい習慣大百科』が向いています。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/blog-post_08.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/blog-post_08.html",
+  "thumbTemplate": "book-editorial"
 }

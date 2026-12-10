@@ -9,6 +9,7 @@
   "category": "communication",
   "targetAudience": "会社員・ビジネスパーソン",
   "tags": [
+    "人間関係・交渉",
     "嫌われる勇気",
     "アドラー心理学",
     "課題の分離",
@@ -33,5 +34,6 @@
       "a": "対話形式でじっくり自分の思考癖と向き合いたい方には原典の価値が高いです。まず職場の1場面だけ試したい方は当記事の線引き手順からで十分です。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/blog-post_07.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/blog-post_07.html",
+  "thumbTemplate": "book-editorial"
 }

@@ -9,6 +9,7 @@
   "category": "work-habits",
   "targetAudience": "会社員・ビジネスパーソン",
   "tags": [
+    "習慣・行動",
     "複利で伸びる1つの習慣",
     "習慣化",
     "先延ばし対策",
@@ -33,5 +34,6 @@
       "a": "『2分で終わる最低ライン（例：テキストを開くだけ・1行だけ書く）』を事前に決めておくと、ゼロの日を作らず翌日に繋げられます。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/2.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/2.html",
+  "thumbTemplate": "book-editorial"
 }

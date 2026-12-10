@@ -9,6 +9,7 @@
   "category": "decision-thinking",
   "targetAudience": "会社員・ビジネスパーソン",
   "tags": [
+    "思考・仕事術",
     "ゼロ秒思考",
     "メモ術",
     "思考整理",
@@ -33,5 +34,6 @@
       "a": "手書きの方が視覚・運動記憶と結びつきやすい研究知見がありますが、外出先で紙がない日はスマホ1分メモを迂回路にして途切れさせないのが現実的です。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/110.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/110.html",
+  "thumbTemplate": "book-editorial"
 }

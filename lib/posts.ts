@@ -28,6 +28,7 @@ export interface BlogPost {
   category: string;
   targetAudience: string;
   tags: string[];
+  thumbTemplate?: string;
   publishedAt: string;
   updatedAt: string;
   readingMinutes: number;

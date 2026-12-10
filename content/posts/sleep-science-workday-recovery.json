@@ -9,6 +9,7 @@
   "category": "sleep-health",
   "targetAudience": "会社員・ビジネスパーソン",
   "tags": [
+    "睡眠・回復",
     "睡眠の正解",
     "睡眠負債",
     "集中力",
@@ -33,5 +34,6 @@
       "a": "研究では慢性的な睡眠制限による認知低下は自覚しにくく、休日の極端な寝だめは週明けのリズム乱れを招きやすいため、平日30分の前倒しが有効です。"
     }
   ],
-  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/5630.html"
+  "legacyBloggerUrl": "https://bookprism-lab.blogspot.com/2026/12/5630.html",
+  "thumbTemplate": "book-editorial"
 }
