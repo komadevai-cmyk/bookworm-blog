@@ -82,7 +82,7 @@ export function SiteHeader() {
             aria-hidden={!compact}
             className={`shrink-0 overflow-hidden transition-all duration-200 motion-reduce:transition-none flex items-center ${
               compact
-                ? 'max-w-[190px] sm:max-w-[260px] opacity-100 translate-y-0 pr-2 border-r border-[#E5DFD3]'
+                ? 'max-w-[212px] sm:max-w-[260px] opacity-100 translate-y-0 pr-2.5 border-r border-[#E5DFD3]'
                 : 'max-w-0 opacity-0 -translate-y-1 pointer-events-none pr-0 border-r-0'
             }`}
           >
@@ -92,7 +92,7 @@ export function SiteHeader() {
               className="flex items-center gap-2 whitespace-nowrap group"
             >
               <KohaiAvatar size={28} className="w-7 h-7 border" />
-              <span className="font-serif text-[13px] sm:text-[14px] font-bold text-[#24201C] group-hover:text-[#9A6B42] transition-colors">
+              <span className="font-serif text-[12px] sm:text-[14px] font-bold text-[#24201C] group-hover:text-[#9A6B42] transition-colors">
                 {SITE_CONFIG.blogName}
               </span>
             </Link>
