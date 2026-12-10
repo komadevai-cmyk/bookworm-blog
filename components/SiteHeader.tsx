@@ -41,7 +41,7 @@ export function SiteHeader() {
                 {SITE_CONFIG.blogName}
               </div>
               <p className="text-[11px] text-[#8A8176] truncate">
-                名著と一次研究から、明日の仕事をすこし軽くする読書録
+                名著・仕事術・バスケ・SEの雑談メモ
               </p>
             </div>
           </Link>

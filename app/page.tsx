@@ -9,8 +9,8 @@ export const dynamic = 'force-static';
 export default function BlogHomePage() {
   const posts = getAllPosts();
   const leadPost = posts.find((p) => p.isPillar) || posts[0] || null;
-  // Pick 2 distinct evergreen favorites for the hero side-mosaic so they don't visually repeat the top 2 newest cards below
-  const preferredSideSlugs = ['atomic-habits-procrastination', 'zero-second-thinking-memo'];
+  // Pick 2 distinct evergreen favorites (1 book + 1 basketball) for the hero side-mosaic
+  const preferredSideSlugs = ['atomic-habits-procrastination', 'nba-how-to-watch-japan-guide'];
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
   const sidePicks = preferredSideSlugs
     .map((s) => bySlug.get(s))

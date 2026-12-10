@@ -215,10 +215,15 @@ export default async function BlogArticlePage({ params }: PageProps) {
               {post.title}
             </h1>
 
-            {/* Quiet PR & book reference line */}
+            {/* Quiet PR & topic/book reference line */}
             <div className="mt-3.5 pb-4 border-b border-[#EFEBE3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E665C]">
               <span>
-                取り上げる本：<strong className="text-[#24201C]">{post.bookTitle}</strong>
+                {post.category === 'basketball'
+                  ? 'テーマ：'
+                  : post.category === 'zatsudan'
+                  ? 'コラム：'
+                  : '取り上げる本：'}
+                <strong className="text-[#24201C]">{post.bookTitle}</strong>
                 {post.bookAuthor ? `（${post.bookAuthor}）` : ''}
               </span>
               <span className="text-[11px] text-[#9A9084]">※本記事はプロモーションを含みます</span>

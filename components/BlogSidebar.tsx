@@ -13,10 +13,10 @@ interface BlogSidebarProps {
 export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
   const popularOrder = [
     'work-books-7-guide',
+    'nba-how-to-watch-japan-guide',
     'influence-weapons-say-no',
+    'basketball-backpack-cager-asics',
     'atomic-habits-procrastination',
-    'issue-driven-work-priority',
-    'sleep-science-workday-recovery',
   ];
   const bySlug = new Map(allPosts.map((p) => [p.slug, p]));
   const popularPosts: BlogPost[] = [];
@@ -40,7 +40,7 @@ export function BlogSidebar({ allPosts, toc, currentSlug }: BlogSidebarProps) {
             {SITE_CONFIG.authorName}
           </p>
           <p className="text-[11px] tracking-[0.06em] text-[#9A6B42] mt-0.5">
-            読書と現場仕事術のメモ帳
+            読書・仕事術・バスケ・雑談のメモ帳
           </p>
           <p className="mt-3 text-xs leading-[1.85] text-[#5A534A] text-left">
             意識高い系のキラキラ自己啓発はクソだと思うSE。名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書いています。

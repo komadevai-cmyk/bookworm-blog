@@ -22,34 +22,43 @@ export interface FeedPostItem {
 
 export function PostFeedClient({ posts }: { posts: FeedPostItem[] }) {
   const [activeTab, setActiveTab] = useState<string>('all');
+  const [limit, setLimit] = useState<number>(12);
   const tabs = [
     { id: 'all', label: 'すべて' },
     ...Object.values(CATEGORIES).map((c) => ({ id: c.id, label: c.shortName })),
   ];
 
-  const visible = activeTab === 'all' ? posts : posts.filter((p) => p.category === activeTab);
+  const filtered = activeTab === 'all' ? posts : posts.filter((p) => p.category === activeTab);
+  const visible = filtered.slice(0, limit);
+  const remaining = Math.max(0, filtered.length - visible.length);
 
   return (
     <section aria-label="記事一覧">
       {/* Editorial Section Header + Refined Underlined Tabs */}
-      <div className="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#E5DFD3] pb-3">
-        <div>
-          <p className="text-[10px] tracking-[0.22em] uppercase text-[#9A6B42] font-semibold">
-            LATEST JOURNAL
-          </p>
-          <h2 className="font-serif text-xl font-bold text-[#24201C] mt-0.5">
-            最新の記事一覧
-          </h2>
+      <div className="mb-5 flex flex-col gap-3 border-b border-[#E5DFD3] pb-3.5">
+        <div className="flex items-end justify-between gap-2">
+          <div>
+            <p className="text-[10px] tracking-[0.22em] uppercase text-[#9A6B42] font-semibold">
+              LATEST JOURNAL
+            </p>
+            <h2 className="font-serif text-xl font-bold text-[#24201C] mt-0.5">
+              最新の記事一覧
+            </h2>
+          </div>
+          <span className="text-xs text-[#8A8176]">全{filtered.length}記事</span>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setLimit(12);
+                }}
                 className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   isActive
                     ? 'bg-[#24201C] text-[#FAF8F4]'
@@ -105,6 +114,18 @@ export function PostFeedClient({ posts }: { posts: FeedPostItem[] }) {
           </article>
         ))}
       </div>
+
+      {remaining > 0 ? (
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setLimit((prev) => prev + 12)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#D8D0C2] bg-white px-7 py-2.5 text-xs sm:text-sm font-medium text-[#24201C] hover:border-[#9A6B42] hover:text-[#9A6B42] shadow-sm transition-colors"
+          >
+            もっと記事を見る（残り {remaining} 件）
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

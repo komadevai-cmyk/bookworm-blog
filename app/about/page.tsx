@@ -36,7 +36,7 @@ export default function AboutPage() {
               <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#24201C] mt-0.5">
                 {SITE_CONFIG.authorName}
               </h1>
-              <p className="text-xs text-[#8A8176] mt-0.5">SE ／ 読書と仕事術のメモ帳</p>
+              <p className="text-xs text-[#8A8176] mt-0.5">SE ／ 読書・仕事術・バスケ・雑談のメモ帳</p>
             </div>
           </div>
 
@@ -48,6 +48,9 @@ export default function AboutPage() {
           </p>
           <p>
             とはいえ仕事は毎日しんどいし、残業も減らしたいし、頼まれごとを断れずに詰むこともある。なのでこのブログでは、根性論や精神論はいったん全部放り投げて、<strong>名著の公開されている一次情報と、心理学・睡眠学などの論文だけ</strong>を材料に、「明日の仕事をすこしでも軽くする現実的なやり方」を本音で書き留めています。
+          </p>
+          <p>
+            あと、仕事の話ばかりだと息が詰まるので、趣味の <strong>バスケ・NBA関連</strong>（観戦環境・バッシュ・ミニバスギア・ユニフォーム選び）と、SEのゆるい <strong>雑談</strong> も同じブログにまとめて置いています。
           </p>
 
           <h2>記事を書くときに決めていること</h2>
