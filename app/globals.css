@@ -234,3 +234,28 @@ details.bw-disclosure:not([open])::details-content {
     transition-behavior: allow-discrete;
   }
 }
+
+/* Sporty Basketball & NBA Hub display font & modern card stretched-link pattern */
+.font-sport {
+  font-family: 'Oswald', var(--font-sans-jp), sans-serif;
+}
+
+.sport-card {
+  position: relative;
+  container-type: inline-size;
+}
+
+.sport-card a.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sport-card a.card-link:focus-visible {
+  outline: none;
+}
+
+.sport-card:has(a.card-link:focus-visible) {
+  outline: 2px solid #F97316;
+  outline-offset: 2px;
+}

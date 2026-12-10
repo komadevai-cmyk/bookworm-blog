@@ -2,9 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, canonicalBlogUrl } from '@/lib/site-config';
-import { getAllPosts, getCategoryMeta, getPostsByCategory } from '@/lib/posts';
+import {
+  formatJpDate,
+  getAllPosts,
+  getCategoryMeta,
+  getCleanCoverPhoto,
+  getPostsByCategory,
+  type BlogPost,
+} from '@/lib/posts';
 import { BlogSidebar } from '@/components/BlogSidebar';
 import { PostCard } from '@/components/PostCard';
+import {
+  BasketballHubClient,
+  type BasketballCardItem,
+  type SportSubGenre,
+} from '@/components/BasketballHubClient';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -22,10 +34,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!CATEGORIES[category]) return {};
   const cat = getCategoryMeta(category);
   return {
-    title: `${cat.name}の記事一覧`,
+    title: category === 'basketball' ? 'バスケ・NBA ギア＆観戦ハブ' : `${cat.name}の記事一覧`,
     description: cat.description,
     alternates: { canonical: canonicalBlogUrl(`/category/${cat.id}`) },
   };
+}
+
+function classifyBasketballSubGenre(post: BlogPost): { id: SportSubGenre; label: string } {
+  const hay = `${post.slug} ${post.title} ${post.bookTitle} ${(post.tags || []).join(' ')}`.toLowerCase();
+  if (/minibus|ミニバス|子供|子ども|ジュニア|食事|プロテイン|練習後/.test(hay)) {
+    return { id: 'minibus', label: 'ミニバス育成' };
+  }
+  if (/バッシュ|シューズ|インソール|ソックス|靴下|リュック|ケイジャー|ルカ|backpack|shoe/.test(hay)) {
+    return { id: 'shoes', label: 'バッシュ・ギア' };
+  }
+  if (/ユニフォーム|ジャージ|グッズ|偽物|ギフト|プレゼント|八村|レブロン|uniform|goods/.test(hay)) {
+    return { id: 'goods', label: 'ユニフォーム・グッズ' };
+  }
+  return { id: 'watching', label: '観戦環境・配信' };
 }
 
 export default async function CategoryPage({ params }: PageProps) {
@@ -33,6 +59,29 @@ export default async function CategoryPage({ params }: PageProps) {
   if (!CATEGORIES[category]) notFound();
   const cat = getCategoryMeta(category);
   const posts = getPostsByCategory(category);
+
+  // Bespoke Sporty Dark Arena Hub exclusively for Basketball & NBA
+  if (category === 'basketball') {
+    const items: BasketballCardItem[] = posts.map((p) => {
+      const sub = classifyBasketballSubGenre(p);
+      return {
+        slug: p.slug,
+        title: p.title,
+        description: p.description,
+        topicShort: p.bookTitle,
+        subGenre: sub.id,
+        subGenreLabel: sub.label,
+        publishedAt: p.publishedAt,
+        publishedLabel: formatJpDate(p.publishedAt),
+        readingMinutes: p.readingMinutes,
+        eyecatch: getCleanCoverPhoto(p),
+        eyecatchAlt: p.eyecatchAlt || p.title,
+        tags: p.tags || [],
+      };
+    });
+    return <BasketballHubClient posts={items} />;
+  }
+
   const allPosts = getAllPosts();
 
   return (
