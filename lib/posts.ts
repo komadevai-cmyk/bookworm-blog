@@ -206,6 +206,133 @@ export function getCategoryMeta(category: string): CategoryMeta {
   );
 }
 
+export type SportSubGenre = 'watching' | 'shoes' | 'minibus' | 'goods';
+
+export const BASKETBALL_SUB_GENRES: { id: SportSubGenre; label: string; en: string; desc: string }[] = [
+  { id: 'watching', label: '観戦環境・配信', en: 'WATCHING', desc: '配信比較・TV・プロジェクター' },
+  { id: 'shoes', label: 'バッシュ・ギア', en: 'SHOES & GEAR', desc: '屋外/屋内バッシュ・リュック・ボール' },
+  { id: 'minibus', label: 'ミニバス育成', en: 'MINIBUS', desc: 'ジュニア靴・栄養・体づくり' },
+  { id: 'goods', label: 'ユニフォーム・グッズ', en: 'GOODS', desc: '正規品見分け方・八村・ギフト' },
+];
+
+export function classifyBasketballSubGenre(post: Pick<BlogPost, 'slug' | 'title' | 'bookTitle' | 'tags' | 'thumbTemplate'>): {
+  id: SportSubGenre;
+  label: string;
+} {
+  const tags = post.tags || [];
+  if (post.thumbTemplate === 'basketball-minibus' || tags.includes('ミニバス育成')) {
+    return { id: 'minibus', label: 'ミニバス育成' };
+  }
+  if (post.thumbTemplate === 'basketball-shoes' || tags.includes('バッシュ・ギア')) {
+    return { id: 'shoes', label: 'バッシュ・ギア' };
+  }
+  if (post.thumbTemplate === 'basketball-goods' || tags.includes('ユニフォーム・グッズ')) {
+    return { id: 'goods', label: 'ユニフォーム・グッズ' };
+  }
+  if (post.thumbTemplate === 'basketball-watching' || tags.includes('観戦環境・配信')) {
+    return { id: 'watching', label: '観戦環境・配信' };
+  }
+  const hay = `${post.slug} ${post.title} ${post.bookTitle} ${tags.join(' ')}`.toLowerCase();
+  if (post.slug.startsWith('minibus-')) {
+    return { id: 'minibus', label: 'ミニバス育成' };
+  }
+  if (/バッシュ|シューズ|インソール|ソックス|靴下|リュック|ケイジャー|ルカ|backpack|shoe|バスケットボール|モルテン/.test(hay)) {
+    return { id: 'shoes', label: 'バッシュ・ギア' };
+  }
+  if (/ミニバス|子供|子ども|ジュニア|食事|プロテイン|練習後|身長|遺伝/.test(hay)) {
+    return { id: 'minibus', label: 'ミニバス育成' };
+  }
+  if (/ユニフォーム|ジャージ|グッズ|偽物|ギフト|プレゼント|八村|レブロン|uniform|goods/.test(hay)) {
+    return { id: 'goods', label: 'ユニフォーム・グッズ' };
+  }
+  return { id: 'watching', label: '観戦環境・配信' };
+}
+
+export interface HeaderCategoryPostPreview {
+  slug: string;
+  title: string;
+  bookTitle: string;
+  eyecatch: string;
+  subGenreLabel?: string;
+}
+
+export interface HeaderCategoryMenuData {
+  categoryId: string;
+  totalCount: number;
+  subGenres?: { id: SportSubGenre; label: string; en: string; desc: string; count: number }[];
+  featuredPosts: HeaderCategoryPostPreview[];
+  topTags: string[];
+}
+
+export function buildHeaderMenuData(allPosts: BlogPost[]): Record<string, HeaderCategoryMenuData> {
+  const out: Record<string, HeaderCategoryMenuData> = {};
+  const bballFeaturedSlugs = [
+    'nba-how-to-watch-japan-guide',
+    'basketball-backpack-cager-asics',
+    'outdoor-basketball-jordan-luka-77-pf',
+  ];
+
+  for (const catId of Object.keys(CATEGORIES)) {
+    const list = allPosts.filter((p) => p.category === catId);
+    const tagCounts = new Map<string, number>();
+    for (const p of list) {
+      for (const t of p.tags || []) {
+        if (t && t !== CATEGORIES[catId].shortName && t !== 'バスケ・NBA') {
+          tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+        }
+      }
+    }
+    const topTags = Array.from(tagCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([t]) => t);
+
+    if (catId === 'basketball') {
+      const subCounts: Record<SportSubGenre, number> = { watching: 0, shoes: 0, minibus: 0, goods: 0 };
+      for (const p of list) {
+        const sg = classifyBasketballSubGenre(p);
+        subCounts[sg.id] += 1;
+      }
+      const bySlug = new Map(list.map((p) => [p.slug, p]));
+      const picks: BlogPost[] = [];
+      for (const s of bballFeaturedSlugs) {
+        const hit = bySlug.get(s);
+        if (hit) picks.push(hit);
+      }
+      for (const p of list) {
+        if (picks.length >= 3) break;
+        if (!picks.some((x) => x.slug === p.slug)) picks.push(p);
+      }
+      out[catId] = {
+        categoryId: catId,
+        totalCount: list.length,
+        subGenres: BASKETBALL_SUB_GENRES.map((g) => ({ ...g, count: subCounts[g.id] })),
+        featuredPosts: picks.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          bookTitle: p.bookTitle,
+          eyecatch: p.eyecatch,
+          subGenreLabel: classifyBasketballSubGenre(p).label,
+        })),
+        topTags,
+      };
+    } else {
+      out[catId] = {
+        categoryId: catId,
+        totalCount: list.length,
+        featuredPosts: list.slice(0, 3).map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          bookTitle: p.bookTitle,
+          eyecatch: p.eyecatch,
+        })),
+        topTags,
+      };
+    }
+  }
+  return out;
+}
+
 export function getRelatedPosts(current: BlogPost, limit = 4): BlogPost[] {
   const others = getAllPosts().filter((p) => p.slug !== current.slug);
   const scored = others.map((candidate) => {
