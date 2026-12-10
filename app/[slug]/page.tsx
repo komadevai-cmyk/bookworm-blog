@@ -83,10 +83,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
   const allPosts = getAllPosts();
   const cat = getCategoryMeta(post.category);
-  const { html, toc } = prepareArticleBody(post.bodyHtml);
+  const { html, toc, hasInlineFaq } = prepareArticleBody(post.bodyHtml);
   const related = getRelatedPosts(post, 4);
   const canonicalUrl = canonicalBlogUrl(`/${post.slug}`);
   const ogImage = `${SITE_CONFIG.siteOrigin}${post.eyecatch}`;
+  const toIsoJst = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? `${d}T09:00:00+09:00` : d);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -94,8 +95,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
     headline: post.title,
     description: post.description,
     image: [ogImage],
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
+    datePublished: toIsoJst(post.publishedAt),
+    dateModified: toIsoJst(post.updatedAt || post.publishedAt),
     inLanguage: 'ja',
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -104,7 +105,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
     author: {
       '@type': 'Person',
       name: SITE_CONFIG.authorName,
+      jobTitle: 'システムエンジニア・読書＆バスケ編集者',
       url: canonicalBlogUrl('/about'),
+      sameAs: ['https://x.com/HOOPPICK_com', 'https://www.youtube.com/@HoopPick-com'],
     },
     publisher: {
       '@type': 'Organization',
@@ -160,7 +163,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
   const isBasketball = post.category === 'basketball';
   const basketballPosts = isBasketball
-    ? allPosts.filter((p) => p.category === 'basketball')
+    ? allPosts
+        .filter((p) => p.category === 'basketball')
+        .map(({ slug: s, title, bookTitle, tags }) => ({ slug: s, title, bookTitle, tags: tags || [] }))
     : [];
 
   if (isBasketball) {
@@ -566,8 +571,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
               dangerouslySetInnerHTML={{ __html: html }}
             />
 
-            {/* Native <details> FAQ */}
-            {post.faq && post.faq.length > 0 ? (
+            {/* Native <details> FAQ (skip duplicate if bodyHtml already renders よくある質問) */}
+            {post.faq && post.faq.length > 0 && !hasInlineFaq ? (
               <section className="mt-12 pt-7 border-t border-[#EFEBE3]" aria-labelledby="faq-heading">
                 <h2 id="faq-heading" className="font-serif text-lg font-bold text-[#24201C] mb-4">
                   よくある質問

@@ -22,7 +22,7 @@ export interface FeedPostItem {
 
 export function PostFeedClient({ posts }: { posts: FeedPostItem[] }) {
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [limit, setLimit] = useState<number>(12);
+  const [limit, setLimit] = useState<number>(60);
   const tabs = [
     { id: 'all', label: 'すべて' },
     ...Object.values(CATEGORIES).map((c) => ({ id: c.id, label: c.shortName })),

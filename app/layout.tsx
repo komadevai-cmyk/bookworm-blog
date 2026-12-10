@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteOrigin),
   title: {
     default: SITE_CONFIG.fullTitle,
-    template: `%s｜${SITE_CONFIG.blogName}`,
+    template: `%s｜${SITE_CONFIG.authorName}`,
   },
   description: SITE_CONFIG.description,
   icons: {

@@ -2,11 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { type BlogPost, type TocItem } from '@/lib/posts';
+import { type SidebarPostSummary, type TocItem } from '@/lib/posts';
 import { KohaiAvatar } from './KohaiAvatar';
 
 interface BasketballArticleSidebarProps {
-  basketballPosts: BlogPost[];
+  basketballPosts: SidebarPostSummary[];
   toc?: TocItem[];
   currentSlug?: string;
 }
@@ -26,7 +26,7 @@ export function BasketballArticleSidebar({
     'hachimura-rui-uniform-guide',
   ];
   const bySlug = new Map(basketballPosts.map((p) => [p.slug, p]));
-  const popularPosts: BlogPost[] = [];
+  const popularPosts: SidebarPostSummary[] = [];
   for (const s of popularOrder) {
     const hit = bySlug.get(s);
     if (hit) popularPosts.push(hit);

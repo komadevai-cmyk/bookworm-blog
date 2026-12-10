@@ -64,7 +64,7 @@ const BADGE_STYLES: Record<SportSubGenre, { bg: string; text: string; border: st
 export function BasketballHubClient({ posts }: BasketballHubClientProps) {
   const [activeTab, setActiveTab] = useState<'all' | SportSubGenre>('all');
   const [query, setQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(15);
+  const [visibleCount, setVisibleCount] = useState(60);
 
   const bySlug = useMemo(() => new Map(posts.map((p) => [p.slug, p])), [posts]);
   const spotlightPost = bySlug.get('nba-how-to-watch-japan-guide') || posts[0] || null;

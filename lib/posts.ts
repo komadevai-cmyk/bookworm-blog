@@ -18,6 +18,13 @@ export interface TocItem {
   text: string;
 }
 
+export interface SidebarPostSummary {
+  slug: string;
+  title: string;
+  bookTitle: string;
+  tags: string[];
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -90,23 +97,62 @@ function stripLeadingNumbering(text: string): string {
  * Extract <h2> headings from bodyHtml and inject stable id="sec-N" attributes
  * so the native <details> TOC jumps cleanly without mutating the source JSON.
  */
-export function prepareArticleBody(rawHtml: string): { html: string; toc: TocItem[] } {
+export function prepareArticleBody(rawHtml: string): { html: string; toc: TocItem[]; hasInlineFaq: boolean } {
+  let cleaned = rawHtml || '';
+
+  // 1) Kill legacy duplicate Blogger hero cover images embedded inside bodyHtml
+  cleaned = cleaned.replace(
+    /<div[^>]*class=["'][^"']*separator[^"']*["'][^>]*>\s*(?:<a[^>]*>)?\s*<img[^>]+blogger\.googleusercontent\.com[^>]*>\s*(?:<\/a>)?\s*<\/div>/gi,
+    ''
+  );
+  cleaned = cleaned.replace(/<p[^>]*>\s*<img[^>]+blogger\.googleusercontent\.com[^>]*>\s*<\/p>/gi, '');
+  cleaned = cleaned.replace(/<img[^>]+blogger\.googleusercontent\.com[^>]*>/gi, '');
+
+  // 2) Kill Double TOC: remove embedded inline TOC nav/div boxes when Next.js renders native TOC
+  cleaned = cleaned.replace(
+    /<nav[^>]*(?:aria-label=["'][^"']*目次[^"']*["']|class=["'][^"']*toc[^"']*["'])[^>]*>[\s\S]*?<\/nav>/gi,
+    ''
+  );
+  cleaned = cleaned.replace(
+    /<div[^>]*>\s*(?:<p[^>]*>)?\s*(?:<strong>)?\s*(?:📋\s*本記事の目次|📖\s*この記事の全体マップ|この記事の目次|本記事の目次)[\s\S]*?<\/(?:ol|ul)>\s*<\/div>/gi,
+    ''
+  );
+
+  // 3) Fix 375px mobile clipping on legacy Rakuten flex cards
+  cleaned = cleaned.replace(/(style=["'][^"']*display:\s*flex[^"']*)overflow:\s*hidden;?/gi, '$1flex-wrap:wrap;');
+
+  // 4) Wrap bare non-Rakuten <table> tags in horizontal scroll container for 375px mobile safety
+  cleaned = cleaned.replace(/<table(?![^>]*rakuten)([^>]*)>([\s\S]*?)<\/table>/gi, (match, attrs, inner, offset, fullStr) => {
+    const before = fullStr.slice(Math.max(0, offset - 120), offset);
+    if (/overflow-x:\s*auto|overflow-x-auto/i.test(before) || /afl\.rakuten\.co\.jp/i.test(inner)) {
+      return match;
+    }
+    return `<div class="overflow-x-auto my-5"><table${attrs}>${inner}</table></div>`;
+  });
+
+  const hasInlineFaq = /<h2[^>]*>[^<]*(?:よくある質問|FAQ)[^<]*<\/h2>/i.test(cleaned);
+
   const toc: TocItem[] = [];
   let idx = 0;
-  const html = rawHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
+  const skipTocRe = /^(?:関連記事|あわせて読みたい|開示・出典|出典・開示|免責事項)/;
+  const html = cleaned.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
     idx += 1;
     const rawText = stripTags(inner);
     if (!rawText) return match;
     const text = stripLeadingNumbering(rawText);
     const existingId = /\sid=["']([^"']+)["']/i.exec(attrs);
     const id = existingId ? existingId[1] : `sec-${idx}`;
-    toc.push({ id, text });
-    if (existingId) {
-      return match;
+    if (!skipTocRe.test(text)) {
+      toc.push({ id, text });
     }
-    return `<h2 id="${id}"${attrs}>${inner}</h2>`;
+    // Strip hardcoded legacy Blogger navy border-left inline style so light/dark theme CSS controls H2 cleanly
+    const cleanAttrs = attrs.replace(/border-left:\s*[^;"']+;?/gi, '').replace(/color:\s*#0f172a;?/gi, '');
+    if (existingId) {
+      return `<h2${cleanAttrs}>${inner}</h2>`;
+    }
+    return `<h2 id="${id}"${cleanAttrs}>${inner}</h2>`;
   });
-  return { html, toc };
+  return { html, toc, hasInlineFaq };
 }
 
 export function getAllPosts(): BlogPost[] {
