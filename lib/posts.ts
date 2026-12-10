@@ -162,16 +162,5 @@ const SLUG_COVER_OVERRIDES: Record<string, string> = {
  * カスタムアップロード画像や背景直接指定の記事はそのまま表示する。
  */
 export function getCleanCoverPhoto(post: Pick<BlogPost, 'slug' | 'eyecatch' | 'category' | 'isPillar'>): string {
-  if (post.eyecatch && !post.eyecatch.includes('/images/eyecatch/')) {
-    return post.eyecatch;
-  }
-  if (SLUG_COVER_OVERRIDES[post.slug]) {
-    return SLUG_COVER_OVERRIDES[post.slug];
-  }
-  if (post.isPillar) return '/blog/images/bg/bg-cafe.jpg';
-  let hash = 0;
-  for (let i = 0; i < post.slug.length; i++) {
-    hash = (hash * 31 + post.slug.charCodeAt(i)) >>> 0;
-  }
-  return EDITORIAL_BG_POOL[hash % EDITORIAL_BG_POOL.length];
+  return post.eyecatch || '/blog/images/bg/bg-cafe.jpg';
 }

@@ -11,7 +11,7 @@ export function PostCard({ post, priority = false }: PostCardProps) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-[#E8E3D9] bg-white shadow-[0_2px_10px_rgba(36,32,28,0.03)] hover:shadow-[0_6px_20px_rgba(36,32,28,0.07)] transition-all">
-      <Link href={`/${post.slug}`} className="block relative aspect-[16/10] overflow-hidden bg-[#ECE7DD]">
+      <Link href={`/${post.slug}`} className="block relative aspect-[16/9] overflow-hidden bg-[#F5F2EC] border-b border-[#EFEBE3]">
         <img
           src={getCleanCoverPhoto(post)}
           alt={post.eyecatchAlt || post.title}
@@ -19,7 +19,7 @@ export function PostCard({ post, priority = false }: PostCardProps) {
           height={675}
           fetchPriority={priority ? 'high' : undefined}
           loading={priority ? undefined : 'lazy'}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </Link>
 

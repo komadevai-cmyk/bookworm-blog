@@ -70,75 +70,72 @@ export default function BlogHomePage() {
       />
       <h1 className="sr-only">{SITE_CONFIG.fullTitle}</h1>
 
-      {/* Stylish Asymmetric Editorial Magazine Mosaic (&Premium / 北欧、暮らしの道具店 feel) */}
+      {/* Stylish Editorial Magazine Hero: Unobstructed 16:9 Lead Thumbnail + 2 Curated Picks */}
       {leadPost ? (
         <section className="mb-12" aria-label="注目の特集記事">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            {/* Left 7-col Cinematic Featured Lead */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Left 8-col Split Feature Card (ZERO text overlaid on thumbnail!) */}
             <Link
               href={`/${leadPost.slug}`}
-              className="lg:col-span-7 group relative block overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#24201C] min-h-[300px] sm:min-h-[390px] shadow-[0_6px_28px_rgba(36,32,28,0.08)]"
+              className="lg:col-span-8 group flex flex-col overflow-hidden rounded-2xl border border-[#E5DFD3] bg-white shadow-[0_4px_20px_rgba(36,32,28,0.05)] hover:shadow-[0_10px_28px_rgba(36,32,28,0.09)] transition-all"
             >
-              <img
-                src={getCleanCoverPhoto(leadPost)}
-                alt={leadPost.eyecatchAlt || leadPost.title}
-                width={1200}
-                height={675}
-                fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#181410]/90 via-[#181410]/25 to-transparent" />
-              <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-7">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[#FAF8F4]/95 px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-[#24201C]">
-                    FEATURED GUIDE
-                  </span>
-                </div>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-[#F5F2EC] border-b border-[#EFEBE3]">
+                <img
+                  src={getCleanCoverPhoto(leadPost)}
+                  alt={leadPost.eyecatchAlt || leadPost.title}
+                  width={1200}
+                  height={675}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-[#E8D9C5] mb-1.5">
-                    {formatJpDate(leadPost.publishedAt)} ・ 約{leadPost.readingMinutes}分
-                  </p>
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold leading-[1.42] text-white group-hover:text-[#F0DFC8] transition-colors">
+                  <div className="flex items-center gap-2.5 text-xs text-[#8A8176]">
+                    <span className="rounded-full bg-[#FAF5EC] border border-[#E6D7BE] px-2.5 py-0.5 font-bold text-[#9A6B42]">
+                      FEATURED GUIDE
+                    </span>
+                    <time dateTime={leadPost.publishedAt}>{formatJpDate(leadPost.publishedAt)}</time>
+                    <span>・約{leadPost.readingMinutes}分</span>
+                  </div>
+                  <h2 className="mt-2.5 font-serif text-lg sm:text-xl font-bold leading-[1.45] text-[#24201C] group-hover:text-[#9A6B42] transition-colors">
                     {leadPost.title}
                   </h2>
-                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-white/85 line-clamp-2 max-w-xl">
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#665F56] line-clamp-2">
                     {leadPost.description}
                   </p>
                 </div>
               </div>
             </Link>
 
-            {/* Right 5-col Two Curated Editorial Side Picks */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+            {/* Right 4-col Two Curated Editorial Side Picks (Full 16:9 Uncropped!) */}
+            <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
               {sidePicks.map((post) => {
                 const cat = getCategoryMeta(post.category);
                 return (
                   <Link
                     key={post.slug}
                     href={`/${post.slug}`}
-                    className="group flex flex-col sm:flex-col lg:flex-row overflow-hidden rounded-2xl border border-[#E8E3D9] bg-white shadow-[0_2px_14px_rgba(36,32,28,0.04)] hover:shadow-[0_8px_24px_rgba(36,32,28,0.08)] transition-all"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8E3D9] bg-white shadow-[0_2px_12px_rgba(36,32,28,0.04)] hover:shadow-[0_8px_22px_rgba(36,32,28,0.08)] transition-all"
                   >
-                    <div className="relative aspect-[16/10] lg:aspect-auto lg:w-[44%] shrink-0 overflow-hidden bg-[#ECE7DD]">
+                    <div className="aspect-[16/9] w-full overflow-hidden bg-[#F5F2EC] border-b border-[#EFEBE3]">
                       <img
                         src={getCleanCoverPhoto(post)}
                         alt={post.eyecatchAlt || post.title}
                         width={1200}
                         height={675}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                    <div className="p-4 flex flex-col justify-center min-w-0">
                       <div className="flex items-center gap-2 text-[11px] text-[#8A8176]">
                         <span className="font-medium text-[#9A6B42]">{cat.shortName}</span>
                         <span>・</span>
                         <time dateTime={post.publishedAt}>{formatJpDate(post.publishedAt)}</time>
                       </div>
-                      <h3 className="mt-1.5 font-serif text-[15px] font-bold leading-[1.5] text-[#24201C] group-hover:text-[#9A6B42] transition-colors line-clamp-3">
+                      <h3 className="mt-1 font-serif text-[14.5px] font-bold leading-[1.48] text-[#24201C] group-hover:text-[#9A6B42] transition-colors line-clamp-2">
                         {post.title}
                       </h3>
-                      <p className="mt-2 text-[11px] text-[#8A8176] truncate">
-                        {post.bookTitle}
-                      </p>
                     </div>
                   </Link>
                 );
