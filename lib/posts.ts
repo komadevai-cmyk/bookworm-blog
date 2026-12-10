@@ -114,7 +114,7 @@ export function prepareArticleBody(rawHtml: string): { html: string; toc: TocIte
     ''
   );
   cleaned = cleaned.replace(
-    /<div[^>]*>\s*(?:<p[^>]*>)?\s*(?:<strong>)?\s*(?:📋\s*本記事の目次|📖\s*この記事の全体マップ|この記事の目次|本記事の目次)[\s\S]*?<\/(?:ol|ul)>\s*<\/div>/gi,
+    /<div[^>]*>\s*(?:<p[^>]*>)?\s*(?:<strong>)?\s*(?:📋\s*(?:本記事|この記事)の目次|📖\s*この記事の全体マップ|この記事の目次|本記事の目次)[\s\S]*?<\/(?:ol|ul)>\s*<\/div>/gi,
     ''
   );
 
@@ -130,7 +130,7 @@ export function prepareArticleBody(rawHtml: string): { html: string; toc: TocIte
     return `<div class="overflow-x-auto my-5"><table${attrs}>${inner}</table></div>`;
   });
 
-  const hasInlineFaq = /<h2[^>]*>[^<]*(?:よくある質問|FAQ)[^<]*<\/h2>/i.test(cleaned);
+  const hasInlineFaq = /<h2[^>]*>[^<]*(?:よくある質問|よくある疑問|FAQ)[^<]*<\/h2>/i.test(cleaned);
 
   const toc: TocItem[] = [];
   let idx = 0;

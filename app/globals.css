@@ -133,7 +133,35 @@ h1, h2, h3 {
 
 .blog-prose table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
+}
+
+/* Force legacy fixed-width Rakuten affiliate cards (e.g. width:504px) to stay responsive on 375px phones */
+.blog-prose table[style*="width:504px"],
+.blog-prose table[style*="width: 504px"],
+.blog-prose table[style*="width:488px"],
+.blog-prose div[style*="width:504px"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+  .blog-prose table[style*="width:504px"] tr,
+  .blog-prose table[style*="width: 504px"] tr,
+  .blog-prose table[style*="width:488px"] tr {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  .blog-prose table[style*="width:504px"] td,
+  .blog-prose table[style*="width: 504px"] td,
+  .blog-prose table[style*="width:488px"] td {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
 }
 
 .blog-prose hr {

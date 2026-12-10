@@ -162,6 +162,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
       : null;
 
   const isBasketball = post.category === 'basketball';
+  const hasPromoLinks = /rakuten\.co\.jp|moshimo\.com|amazon\.co\.jp|a8\.net|bw-multimall-bar|bw-audible-cta|bw-vod-cta/i.test(
+    post.bodyHtml || ''
+  );
   const basketballPosts = isBasketball
     ? allPosts
         .filter((p) => p.category === 'basketball')
@@ -311,7 +314,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                     dangerouslySetInnerHTML={{ __html: html }}
                   />
 
-                  {post.faq && post.faq.length > 0 ? (
+                  {post.faq && post.faq.length > 0 && !hasInlineFaq ? (
                     <section className="mt-12 pt-7 border-t border-slate-200" aria-labelledby="faq-heading">
                       <h2 id="faq-heading" className="font-sans text-lg font-extrabold text-[#0F172A] mb-4">
                         よくある質問
@@ -519,11 +522,17 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   ? 'テーマ：'
                   : post.category === 'zatsudan'
                   ? 'コラム：'
+                  : post.category === 'reading-pillar'
+                  ? '特集：'
                   : '取り上げる本：'}
                 <strong className="text-[#24201C]">{post.bookTitle}</strong>
-                {post.bookAuthor ? `（${post.bookAuthor}）` : ''}
+                {post.bookAuthor && post.category !== 'reading-pillar' && post.category !== 'zatsudan'
+                  ? `（${post.bookAuthor}）`
+                  : ''}
               </span>
-              <span className="text-[11px] text-[#9A9084]">※本記事はプロモーションを含みます</span>
+              {hasPromoLinks ? (
+                <span className="text-[11px] text-[#9A9084]">※本記事はプロモーションを含みます</span>
+              ) : null}
             </div>
 
             {/* Editorial 1200x675 Cover */}
