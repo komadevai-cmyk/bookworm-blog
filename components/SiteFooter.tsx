@@ -52,7 +52,7 @@ export function SiteFooter({ basketballSlugs = [] }: SiteFooterProps) {
               isBasketball ? 'text-slate-400' : 'text-[#6E665C]'
             }`}
           >
-            意識高い系のキラキラ自己啓発はクソだと思うSEが、名著の一次情報と論文だけで「明日の仕事をすこし軽くする視点」と、趣味のバスケ・NBAギアの選び方を本音で書いているブログです。Amazonのアソシエイトとして、不細工ハーフ後輩のブログ（BookWorm）は適格販売により収入を得ています。記事内には楽天アフィリエイト・もしもアフィリエイト・Googleアドセンスなどの広告リンクを含みます。
+            意識高い系のキラキラ自己啓発はクソだと思うSEが、名著の一次情報と論文だけで「明日の仕事をすこし軽くする視点」と、趣味のバスケ・NBAギアの選び方を本音で書いているブログです。
           </p>
         </div>
 
@@ -147,30 +147,23 @@ export function SiteFooter({ basketballSlugs = [] }: SiteFooterProps) {
                 お問い合わせ
               </a>
             </li>
-            <li>
-              <a
-                href="/blog/rss.xml"
-                className={
-                  isBasketball
-                    ? 'hover:text-[#FB923C] transition-colors'
-                    : 'hover:text-[#9A6B42] transition-colors'
-                }
-              >
-                RSS フィード
-              </a>
-            </li>
           </ul>
         </div>
       </div>
 
       <div
-        className={`border-t py-5 text-center text-[11px] tracking-[0.06em] ${
+        className={`border-t px-4 py-5 text-center ${
           isBasketball
             ? 'border-white/10 text-slate-500'
             : 'border-[#E8E3D9] text-[#8A8176]'
         }`}
       >
-        © {new Date().getFullYear()} {SITE_CONFIG.blogName} — BookWorm
+        <p className="text-[11px] tracking-[0.06em]">
+          © {new Date().getFullYear()} {SITE_CONFIG.blogName} — BookWorm
+        </p>
+        <p className="mt-1.5 mx-auto max-w-[820px] text-[10px] leading-relaxed opacity-80">
+          Amazonのアソシエイトとして、不細工ハーフ後輩のブログ（BookWorm）は適格販売により収入を得ています。当ブログは楽天アフィリエイト・もしもアフィリエイト・Googleアドセンス等の広告プログラムに参加しています。
+        </p>
       </div>
     </footer>
   );
