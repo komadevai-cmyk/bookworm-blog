@@ -11,7 +11,7 @@ interface KohaiAvatarProps {
 export function KohaiAvatar({ size = 56, className = '' }: KohaiAvatarProps) {
   return (
     <img
-      src="/blog/images/kohai-cat.png"
+      src="/blog/images/kohai-cat.png?v=2"
       alt="不細工ハーフ後輩"
       width={size}
       height={size}

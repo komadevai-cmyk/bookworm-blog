@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   icons: {
     icon: [
-      { url: '/blog/images/kohai-cat.png', type: 'image/png', sizes: '400x400' },
+      { url: '/blog/images/kohai-cat.png?v=2', type: 'image/png', sizes: '400x400' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: [{ url: '/blog/images/kohai-cat.png', type: 'image/png' }],
+    apple: [{ url: '/blog/images/kohai-cat.png?v=2', type: 'image/png' }],
   },
   alternates: {
     canonical: canonicalBlogUrl(''),
