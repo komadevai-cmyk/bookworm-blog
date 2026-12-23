@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CATEGORIES, canonicalBlogUrl } from '@/lib/site-config';
+import { CATEGORIES, SITE_CONFIG, canonicalBlogUrl } from '@/lib/site-config';
 import {
   classifyBasketballSubGenre,
   formatJpDate,
@@ -45,9 +45,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const rawImg =
     category === 'basketball'
       ? posts.find((p) => p.slug === 'nba-how-to-watch-japan-guide')?.eyecatch ||
-        '/blog/images/eyecatch/bball-nba-how-to-watch-japan-guide.png'
-      : posts[0]?.eyecatch || '/blog/images/eyecatch/thumb-work-books-7-guide.png';
-  const ogImage = `https://bookwormlit.com${rawImg}`;
+        '/images/eyecatch/bball-nba-how-to-watch-japan-guide.png'
+      : posts[0]?.eyecatch || '/images/eyecatch/thumb-work-books-7-guide.png';
+  const normalizedImg = rawImg.replace(/^\/blog(?=\/)/, '');
+  const ogImage = `${SITE_CONFIG.siteOrigin}${normalizedImg}`;
 
   return {
     title,

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { isRequestAuthenticated } from '@/lib/manage-auth';
 import { deleteManagePost, listManagePosts, saveManagePost } from '@/lib/github-cms';
-import { CATEGORIES } from '@/lib/site-config';
+import { CATEGORIES, canonicalBlogUrl } from '@/lib/site-config';
 import type { BlogPost, FaqItem } from '@/lib/posts';
 
 export const dynamic = 'force-dynamic';
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
       : [];
 
     const eyecatch =
-      String(raw.eyecatch || '').trim() || '/blog/images/bg/bg-thinking.jpg';
+      String(raw.eyecatch || '').trim() || '/images/bg/bg-thinking.jpg';
 
     const post: BlogPost = {
       slug,
@@ -136,7 +136,7 @@ export async function POST(req: Request) {
       ok: true,
       post,
       saved,
-      liveUrl: `https://bookwormlit.com/blog/${post.slug}`,
+      liveUrl: canonicalBlogUrl(`/${post.slug}`),
     });
   } catch (err) {
     return NextResponse.json(

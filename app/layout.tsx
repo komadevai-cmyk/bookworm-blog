@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   icons: {
     icon: [
-      { url: '/blog/images/kohai-cat.png?v=2', type: 'image/png', sizes: '400x400' },
+      { url: '/images/kohai-cat.png?v=2', type: 'image/png', sizes: '400x400' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: [{ url: '/blog/images/kohai-cat.png?v=2', type: 'image/png' }],
+    apple: [{ url: '/images/kohai-cat.png?v=2', type: 'image/png' }],
   },
   alternates: {
     canonical: canonicalBlogUrl(''),
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: canonicalBlogUrl(''),
     images: [
       {
-        url: '/blog/images/eyecatch/thumb-work-books-7-guide.png',
+        url: '/images/eyecatch/thumb-work-books-7-guide.png',
         width: 1200,
         height: 675,
         alt: SITE_CONFIG.fullTitle,

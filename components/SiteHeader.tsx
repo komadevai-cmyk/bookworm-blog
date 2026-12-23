@@ -127,7 +127,7 @@ export function SiteHeader({ basketballSlugs = [], menuData = {} }: SiteHeaderPr
     setOpenCatId(null);
     if (pathname === '/category/basketball' && typeof window !== 'undefined') {
       const nextUrl =
-        genre === 'all' ? '/blog/category/basketball' : `/blog/category/basketball?genre=${genre}`;
+        genre === 'all' ? '/category/basketball' : `/category/basketball?genre=${genre}`;
       window.history.replaceState(null, '', nextUrl);
       window.dispatchEvent(new CustomEvent('bw:select-bball-genre', { detail: genre }));
     }
@@ -244,7 +244,7 @@ export function SiteHeader({ basketballSlugs = [], menuData = {} }: SiteHeaderPr
               このブログについて
             </Link>
             <a
-              href={`${SITE_CONFIG.siteOrigin}/jp`}
+              href={`${SITE_CONFIG.mainSiteOrigin}/jp`}
               className={`inline-flex items-center gap-1 rounded-full border px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shadow-[0_1px_4px_rgba(0,0,0,0.06)] ${
                 isBasketball
                   ? 'border-white/20 bg-[#0B1120]/85 text-slate-100 hover:border-[#F97316] hover:text-[#FB923C]'
@@ -394,7 +394,7 @@ export function SiteHeader({ basketballSlugs = [], menuData = {} }: SiteHeaderPr
             }`}
           >
             <a
-              href={`${SITE_CONFIG.siteOrigin}/jp`}
+              href={`${SITE_CONFIG.mainSiteOrigin}/jp`}
               tabIndex={compact ? 0 : -1}
               className={`whitespace-nowrap inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
                 isBasketball

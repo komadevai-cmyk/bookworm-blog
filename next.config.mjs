@@ -1,9 +1,28 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  basePath: '/blog',
   poweredByHeader: false,
+  skipTrailingSlashRedirect: true,
   images: {
     unoptimized: true,
+  },
+  async redirects() {
+    return [
+      {
+        source: '/blog',
+        destination: '/',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/',
+        destination: '/',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/:path+',
+        destination: '/:path+',
+        statusCode: 301,
+      },
+    ];
   },
   async headers() {
     const blogCsp = [

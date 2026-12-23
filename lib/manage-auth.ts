@@ -68,7 +68,7 @@ export function sessionCookieOptions() {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax' as const,
-    path: '/blog',
+    path: '/',
     maxAge: SESSION_TTL_SECONDS,
   };
 }

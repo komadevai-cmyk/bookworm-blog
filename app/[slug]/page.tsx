@@ -112,10 +112,10 @@ export default async function BlogArticlePage({ params }: PageProps) {
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.brandParent,
-      url: SITE_CONFIG.siteOrigin,
+      url: SITE_CONFIG.mainSiteOrigin,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_CONFIG.siteOrigin}/icon.png`,
+        url: `${SITE_CONFIG.mainSiteOrigin}/icon.png`,
       },
     },
   };
@@ -634,7 +634,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                     <Link href="/about" className="text-[#9A6B42] hover:underline">
                       編集方針・未購入本ポリシー →
                     </Link>
-                    <a href={`${SITE_CONFIG.siteOrigin}/jp`} className="text-[#5A534A] hover:underline">
+                    <a href={`${SITE_CONFIG.mainSiteOrigin}/jp`} className="text-[#5A534A] hover:underline">
                       BookWorm 本館を見る ↗
                     </a>
                   </div>

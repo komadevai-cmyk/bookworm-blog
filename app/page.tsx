@@ -54,7 +54,7 @@ export default function BlogHomePage() {
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.brandParent,
-      url: SITE_CONFIG.siteOrigin,
+      url: SITE_CONFIG.mainSiteOrigin,
     },
     author: {
       '@type': 'Person',

@@ -165,7 +165,7 @@ export async function uploadManageImage(
 ): Promise<{ publicUrl: string; mode: 'github' | 'local' }> {
   const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, '-').toLowerCase();
   const repoPath = `public/images/uploads/${safeName}`;
-  const publicUrl = `/blog/images/uploads/${safeName}`;
+  const publicUrl = `/images/uploads/${safeName}`;
 
   if (isGithubCmsConfigured()) {
     const sha = await getRemoteFileSha(repoPath);

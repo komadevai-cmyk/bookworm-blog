@@ -1,7 +1,8 @@
 export const SITE_CONFIG = {
-  // Always canonicalize to https://bookwormlit.com/blog regardless of preview host
-  siteOrigin: (process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://bookwormlit.com').replace(/\/+$/, ''),
-  basePath: '/blog',
+  // Canonicalize to https://bookworm-blog.com regardless of preview host
+  siteOrigin: (process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://bookworm-blog.com').replace(/\/+$/, ''),
+  mainSiteOrigin: (process.env.NEXT_PUBLIC_MAIN_SITE_ORIGIN || 'https://bookwormlit.com').replace(/\/+$/, ''),
+  basePath: '',
   blogName: '不細工ハーフ後輩のブログ',
   fullTitle: '不細工ハーフ後輩のブログ｜名著から解き明かす仕事とキャリアの視点',
   brandParent: 'BookWorm',

@@ -7,12 +7,12 @@ import type { BlogPost, FaqItem } from '@/lib/posts';
 import { KohaiAvatar } from './KohaiAvatar';
 
 const PRESET_COVERS = [
-  { label: 'カフェ＆ラテ', url: '/blog/images/bg/bg-cafe.jpg' },
-  { label: '朝の書斎デスク', url: '/blog/images/bg/bg-thinking.jpg' },
-  { label: 'リネン＆ノート', url: '/blog/images/bg/bg-linen.jpg' },
-  { label: '明るい窓辺', url: '/blog/images/bg/bg-habits.jpg' },
-  { label: '木の本棚', url: '/blog/images/bg/bg-shelf.jpg' },
-  { label: '夜の読書ランプ', url: '/blog/images/bg/bg-evening.jpg' },
+  { label: 'カフェ＆ラテ', url: '/images/bg/bg-cafe.jpg' },
+  { label: '朝の書斎デスク', url: '/images/bg/bg-thinking.jpg' },
+  { label: 'リネン＆ノート', url: '/images/bg/bg-linen.jpg' },
+  { label: '明るい窓辺', url: '/images/bg/bg-habits.jpg' },
+  { label: '木の本棚', url: '/images/bg/bg-shelf.jpg' },
+  { label: '夜の読書ランプ', url: '/images/bg/bg-evening.jpg' },
 ];
 
 interface EditorFormState {
@@ -43,7 +43,7 @@ function emptyForm(): EditorFormState {
     targetAudience: '会社員・ビジネスパーソン',
     tagsText: '読書, 仕事術',
     publishedAt: new Date().toISOString().slice(0, 10),
-    eyecatch: '/blog/images/bg/bg-cafe.jpg',
+    eyecatch: '/images/bg/bg-cafe.jpg',
     kohaiLeadQuote: '気合じゃなくて仕組みでラクしていきましょ。まずは1つだけ試せばOKです。',
     bodyHtml: '',
     isPillar: false,
@@ -62,7 +62,7 @@ function postToForm(p: BlogPost): EditorFormState {
     targetAudience: p.targetAudience || '会社員・ビジネスパーソン',
     tagsText: (p.tags || []).join(', '),
     publishedAt: p.publishedAt || new Date().toISOString().slice(0, 10),
-    eyecatch: p.eyecatch || '/blog/images/bg/bg-cafe.jpg',
+    eyecatch: p.eyecatch || '/images/bg/bg-cafe.jpg',
     kohaiLeadQuote: p.kohaiLeadQuote || '',
     bodyHtml: p.bodyHtml || '',
     isPillar: Boolean(p.isPillar),
@@ -104,7 +104,7 @@ export function ManageDashboardClient() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   async function refreshPosts() {
-    const res = await fetch('/blog/api/manage/posts', { cache: 'no-store' });
+    const res = await fetch('/api/manage/posts', { cache: 'no-store' });
     if (res.ok) {
       const data = (await res.json()) as { posts: BlogPost[]; source: 'github' | 'local' };
       setPosts(data.posts || []);
@@ -115,7 +115,7 @@ export function ManageDashboardClient() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch('/blog/api/manage/auth', { cache: 'no-store' });
+        const res = await fetch('/api/manage/auth', { cache: 'no-store' });
         const data = (await res.json()) as {
           configured: boolean;
           authenticated: boolean;
@@ -136,7 +136,7 @@ export function ManageDashboardClient() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError('');
-    const res = await fetch('/blog/api/manage/auth', {
+    const res = await fetch('/api/manage/auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
@@ -153,7 +153,7 @@ export function ManageDashboardClient() {
   }
 
   async function handleLogout() {
-    await fetch('/blog/api/manage/auth', { method: 'DELETE' });
+    await fetch('/api/manage/auth', { method: 'DELETE' });
     setAuthenticated(false);
     setPosts([]);
   }
@@ -199,7 +199,7 @@ export function ManageDashboardClient() {
     try {
       const fd = new FormData();
       fd.append('file', file);
-      const res = await fetch('/blog/api/manage/upload', { method: 'POST', body: fd });
+      const res = await fetch('/api/manage/upload', { method: 'POST', body: fd });
       const data = (await res.json()) as { ok?: boolean; publicUrl?: string; error?: string };
       if (!res.ok || !data.publicUrl) {
         setNotice({ type: 'err', text: data.error || '画像アップロードに失敗しました。' });
@@ -228,7 +228,7 @@ export function ManageDashboardClient() {
         .split(/[,、]/)
         .map((t) => t.trim())
         .filter(Boolean);
-      const res = await fetch('/blog/api/manage/posts', {
+      const res = await fetch('/api/manage/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -269,11 +269,11 @@ export function ManageDashboardClient() {
   }
 
   async function handleDelete(slug: string, title: string) {
-    if (!window.confirm(`本当にこの記事を削除しますか？\n\n「${title}」\n(/blog/${slug})`)) {
+    if (!window.confirm(`本当にこの記事を削除しますか？\n\n「${title}」\n(/${slug})`)) {
       return;
     }
     setNotice(null);
-    const res = await fetch(`/blog/api/manage/posts?slug=${encodeURIComponent(slug)}`, {
+    const res = await fetch(`/api/manage/posts?slug=${encodeURIComponent(slug)}`, {
       method: 'DELETE',
     });
     const data = (await res.json()) as { ok?: boolean; error?: string };
@@ -483,7 +483,7 @@ export function ManageDashboardClient() {
                       <span>・</span>
                       <span>{p.publishedAt}</span>
                       <span>・</span>
-                      <span className="font-mono text-[10.5px]">/blog/{p.slug}</span>
+                      <span className="font-mono text-[10.5px]">/{p.slug}</span>
                     </div>
                     <p className="mt-1 font-serif text-sm sm:text-[15px] font-bold text-[#24201C] leading-snug">
                       {p.title}
@@ -664,7 +664,7 @@ export function ManageDashboardClient() {
                         type="button"
                         onClick={() =>
                           insertSnippet(
-                            '\n<div style="display:flex;align-items:flex-start;gap:14px;margin:22px 0;"><img src="/blog/images/kohai-cat.png" alt="後輩" width="52" height="52" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #E5DFD3;" /><div class="kohai-bubble" style="flex:1;padding:12px 16px;"><p style="margin:0;">ここにネコちゃん後輩の本音ツッコミを入れる</p></div></div>\n'
+                            '\n<div style="display:flex;align-items:flex-start;gap:14px;margin:22px 0;"><img src="/images/kohai-cat.png" alt="後輩" width="52" height="52" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #E5DFD3;" /><div class="kohai-bubble" style="flex:1;padding:12px 16px;"><p style="margin:0;">ここにネコちゃん後輩の本音ツッコミを入れる</p></div></div>\n'
                           )
                         }
                         className="rounded border border-[#D8D0C2] bg-white px-2.5 py-1 hover:border-[#9A6B42]"
@@ -803,7 +803,7 @@ export function ManageDashboardClient() {
                   className="w-full rounded-lg border border-[#D8D0C2] bg-[#FAF8F4] px-3 py-2 text-xs font-mono disabled:opacity-60 focus:border-[#9A6B42] focus:bg-white focus:outline-none"
                 />
                 <p className="mt-1 text-[10.5px] text-[#8A8176] break-all">
-                  公開URL：https://bookwormlit.com/blog/{form.slug || 'xxx'}
+                  公開URL：https://bookworm-blog.com/{form.slug || 'xxx'}
                 </p>
               </div>
 

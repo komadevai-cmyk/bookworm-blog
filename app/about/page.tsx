@@ -69,7 +69,7 @@ export default function AboutPage() {
           <h2>BookWorm との関係</h2>
           <p>
             このブログは、青空文庫の名作を1行ずつ読める読書サイト{' '}
-            <a href={`${SITE_CONFIG.siteOrigin}/jp`}>BookWorm</a> の中でやっているブログコーナーです。ビジネス書で仕事の余白を作ったあと、息抜きに漱石や太宰を読むのもわりと悪くないので、気が向いたら本館ものぞいてみてください。
+            <a href={`${SITE_CONFIG.mainSiteOrigin}/jp`}>BookWorm</a> の中でやっているブログコーナーです。ビジネス書で仕事の余白を作ったあと、息抜きに漱石や太宰を読むのもわりと悪くないので、気が向いたら本館ものぞいてみてください。
           </p>
 
           <h2>広告・リンクについて</h2>
@@ -80,9 +80,9 @@ export default function AboutPage() {
           <h2>連絡先・プライバシーポリシー</h2>
           <p>
             書誌情報の誤りや記事内容についての連絡は{' '}
-            <a href={`${SITE_CONFIG.siteOrigin}/contact`}>お問い合わせフォーム</a>{' '}
+            <a href={`${SITE_CONFIG.mainSiteOrigin}/contact`}>お問い合わせフォーム</a>{' '}
             からどうぞ。個人情報の扱いは{' '}
-            <a href={`${SITE_CONFIG.siteOrigin}/privacy`}>プライバシーポリシー</a>{' '}
+            <a href={`${SITE_CONFIG.mainSiteOrigin}/privacy`}>プライバシーポリシー</a>{' '}
             に記載しています。
           </p>
         </article>

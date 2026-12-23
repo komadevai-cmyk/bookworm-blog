@@ -113,7 +113,7 @@ export function SiteFooter({ basketballSlugs = [] }: SiteFooterProps) {
             </li>
             <li>
               <a
-                href={`${SITE_CONFIG.siteOrigin}/jp`}
+                href={`${SITE_CONFIG.mainSiteOrigin}/jp`}
                 className={
                   isBasketball
                     ? 'hover:text-[#FB923C] transition-colors'
@@ -125,7 +125,7 @@ export function SiteFooter({ basketballSlugs = [] }: SiteFooterProps) {
             </li>
             <li>
               <a
-                href={`${SITE_CONFIG.siteOrigin}/privacy`}
+                href={`${SITE_CONFIG.mainSiteOrigin}/privacy`}
                 className={
                   isBasketball
                     ? 'hover:text-[#FB923C] transition-colors'
@@ -137,7 +137,7 @@ export function SiteFooter({ basketballSlugs = [] }: SiteFooterProps) {
             </li>
             <li>
               <a
-                href={`${SITE_CONFIG.siteOrigin}/contact`}
+                href={`${SITE_CONFIG.mainSiteOrigin}/contact`}
                 className={
                   isBasketball
                     ? 'hover:text-[#FB923C] transition-colors'

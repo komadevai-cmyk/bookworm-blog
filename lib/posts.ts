@@ -55,25 +55,30 @@ const POSTS_DIR = path.join(process.cwd(), 'content', 'posts');
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const ASSET_HASH_CACHE = new Map<string, string>();
 
+function normalizeAssetPath(assetUrl: string): string {
+  return assetUrl ? assetUrl.replace(/^\/blog(?=\/images\/)/, '') : assetUrl;
+}
+
 function withAssetVersion(assetUrl: string): string {
-  if (!assetUrl || !assetUrl.startsWith('/blog/images/') || assetUrl.includes('?v=')) {
-    return assetUrl;
+  const normalized = normalizeAssetPath(assetUrl);
+  if (!normalized || !normalized.startsWith('/images/') || normalized.includes('?v=')) {
+    return normalized;
   }
-  const cached = ASSET_HASH_CACHE.get(assetUrl);
+  const cached = ASSET_HASH_CACHE.get(normalized);
   if (cached) return cached;
-  const relPath = assetUrl.replace(/^\/blog\//, '');
+  const relPath = normalized.replace(/^\/+/, '');
   const diskPath = path.join(PUBLIC_DIR, relPath);
   try {
     if (fs.existsSync(diskPath)) {
       const hash8 = crypto.createHash('md5').update(fs.readFileSync(diskPath)).digest('hex').slice(0, 8);
-      const versioned = `${assetUrl}?v=${hash8}`;
-      ASSET_HASH_CACHE.set(assetUrl, versioned);
+      const versioned = `${normalized}?v=${hash8}`;
+      ASSET_HASH_CACHE.set(normalized, versioned);
       return versioned;
     }
   } catch {
     // Fallback cleanly to unversioned URL
   }
-  return assetUrl;
+  return normalized;
 }
 
 function stripTags(html: string): string {
@@ -99,6 +104,13 @@ function stripLeadingNumbering(text: string): string {
  */
 export function prepareArticleBody(rawHtml: string): { html: string; toc: TocItem[]; hasInlineFaq: boolean } {
   let cleaned = rawHtml || '';
+
+  // 0) Normalize legacy /blog/ internal paths & image srcs to root paths
+  cleaned = cleaned
+    .replace(/(href=["'])(?:https?:\/\/bookwormlit\.com)?\/blog\/(["'])/gi, '$1/$2')
+    .replace(/(href=["'])(?:https?:\/\/bookwormlit\.com)?\/blog(["'])/gi, '$1/$2')
+    .replace(/(href=["'])(?:https?:\/\/bookwormlit\.com)?\/blog\/([^"']+["'])/gi, '$1/$2')
+    .replace(/(src=["'])(?:https?:\/\/bookwormlit\.com)?\/blog\/(images\/[^"']+["'])/gi, '$1/$2');
 
   // 1) Kill legacy duplicate Blogger hero cover images embedded inside bodyHtml
   cleaned = cleaned.replace(
@@ -354,23 +366,23 @@ export function formatJpDate(iso: string): string {
 }
 
 const EDITORIAL_BG_POOL = [
-  '/blog/images/bg/bg-cafe.jpg',
-  '/blog/images/bg/bg-thinking.jpg',
-  '/blog/images/bg/bg-linen.jpg',
-  '/blog/images/bg/bg-habits.jpg',
-  '/blog/images/bg/bg-shelf.jpg',
-  '/blog/images/bg/bg-evening.jpg',
+  '/images/bg/bg-cafe.jpg',
+  '/images/bg/bg-thinking.jpg',
+  '/images/bg/bg-linen.jpg',
+  '/images/bg/bg-habits.jpg',
+  '/images/bg/bg-shelf.jpg',
+  '/images/bg/bg-evening.jpg',
 ];
 
 const SLUG_COVER_OVERRIDES: Record<string, string> = {
-  'work-books-7-guide': '/blog/images/bg/bg-cafe.jpg',
-  'atomic-habits-procrastination': '/blog/images/bg/bg-habits.jpg',
-  'zero-second-thinking-memo': '/blog/images/bg/bg-linen.jpg',
-  'haisha-no-gaisen-career-recovery': '/blog/images/bg/bg-thinking.jpg',
-  'influence-weapons-say-no': '/blog/images/bg/bg-evening.jpg',
-  'science-backed-habits-guide': '/blog/images/bg/bg-shelf.jpg',
-  'courage-to-be-disliked-boundaries': '/blog/images/bg/bg-cafe.jpg',
-  'issue-driven-work-priority': '/blog/images/bg/bg-linen.jpg',
+  'work-books-7-guide': '/images/bg/bg-cafe.jpg',
+  'atomic-habits-procrastination': '/images/bg/bg-habits.jpg',
+  'zero-second-thinking-memo': '/images/bg/bg-linen.jpg',
+  'haisha-no-gaisen-career-recovery': '/images/bg/bg-thinking.jpg',
+  'influence-weapons-say-no': '/images/bg/bg-evening.jpg',
+  'science-backed-habits-guide': '/images/bg/bg-shelf.jpg',
+  'courage-to-be-disliked-boundaries': '/images/bg/bg-cafe.jpg',
+  'issue-driven-work-priority': '/images/bg/bg-linen.jpg',
 };
 
 /**
@@ -378,5 +390,5 @@ const SLUG_COVER_OVERRIDES: Record<string, string> = {
  * カスタムアップロード画像や背景直接指定の記事はそのまま表示する。
  */
 export function getCleanCoverPhoto(post: Pick<BlogPost, 'slug' | 'eyecatch' | 'category' | 'isPillar'>): string {
-  return post.eyecatch || '/blog/images/bg/bg-cafe.jpg';
+  return normalizeAssetPath(post.eyecatch) || '/images/bg/bg-cafe.jpg';
 }
