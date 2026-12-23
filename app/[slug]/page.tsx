@@ -14,6 +14,7 @@ import { KohaiAvatar } from '@/components/KohaiAvatar';
 import { PostCard } from '@/components/PostCard';
 import { BlogSidebar } from '@/components/BlogSidebar';
 import { BasketballArticleSidebar } from '@/components/BasketballArticleSidebar';
+import { ArticleYouTubeBanner } from '@/components/ArticleYouTubeBanner';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -107,7 +108,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
       name: SITE_CONFIG.authorName,
       jobTitle: 'システムエンジニア・読書＆バスケ編集者',
       url: canonicalBlogUrl('/about'),
-      sameAs: ['https://x.com/HOOPPICK_com', 'https://www.youtube.com/@HoopPick-com'],
+      sameAs: [
+        'https://x.com/HOOPPICK_com',
+        'https://www.youtube.com/@HoopPick-com',
+        'https://www.youtube.com/@bookwormlit',
+      ],
     },
     publisher: {
       '@type': 'Organization',
@@ -557,6 +562,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 {post.kohaiLeadQuote}
               </div>
             </div>
+
+            {/* YouTube Video Version Box (Head of Article) */}
+            {post.youtubeVideo?.id ? (
+              <ArticleYouTubeBanner video={post.youtubeVideo} articleTitle={post.title} />
+            ) : null}
 
             {/* Native collapsible TOC */}
             {toc.length >= 2 ? (

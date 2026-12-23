@@ -25,6 +25,13 @@ export interface SidebarPostSummary {
   tags: string[];
 }
 
+export interface PostYouTubeVideo {
+  id: string;
+  title: string;
+  publishAt?: string;
+  durationLabel?: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -45,6 +52,7 @@ export interface BlogPost {
   featured?: boolean;
   isPillar?: boolean;
   kohaiLeadQuote: string;
+  youtubeVideo?: PostYouTubeVideo;
   bodyHtml: string;
   faq?: FaqItem[];
   sources?: SourceRef[];

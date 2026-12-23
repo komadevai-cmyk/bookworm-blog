@@ -13,6 +13,10 @@ import {
 import { BlogSidebar } from '@/components/BlogSidebar';
 import { PostCard } from '@/components/PostCard';
 import {
+  ZatsudanYouTubeShowcase,
+  type ZatsudanVideoShowcaseItem,
+} from '@/components/ZatsudanYouTubeShowcase';
+import {
   BasketballHubClient,
   type BasketballCardItem,
 } from '@/components/BasketballHubClient';
@@ -108,6 +112,25 @@ export default async function CategoryPage({ params }: PageProps) {
   }
 
   const allPosts = getAllPosts();
+  const zatsudanVideos: ZatsudanVideoShowcaseItem[] =
+    category === 'zatsudan'
+      ? posts
+          .filter((p) => Boolean(p.youtubeVideo?.id))
+          .map((p) => ({
+            id: p.youtubeVideo!.id,
+            title: p.youtubeVideo!.title || p.title,
+            slug: p.slug,
+            articleTitle: p.title,
+            publishedAt: p.publishedAt,
+            publishAt: p.youtubeVideo!.publishAt,
+            durationLabel: p.youtubeVideo!.durationLabel,
+          }))
+          .sort((a, b) => {
+            const ta = Date.parse(b.publishAt || b.publishedAt || '2026-01-01');
+            const tb = Date.parse(a.publishAt || a.publishedAt || '2026-01-01');
+            return ta - tb;
+          })
+      : [];
 
   return (
     <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-7 sm:py-10">
@@ -126,6 +149,10 @@ export default async function CategoryPage({ params }: PageProps) {
             <h1 className="mt-1 font-serif text-2xl font-bold text-[#24201C]">{cat.name}</h1>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#6E665C]">{cat.description}</p>
           </header>
+
+          {category === 'zatsudan' && zatsudanVideos.length > 0 ? (
+            <ZatsudanYouTubeShowcase videos={zatsudanVideos} />
+          ) : null}
 
           {posts.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2">
