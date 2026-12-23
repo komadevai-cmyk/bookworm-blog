@@ -8,7 +8,7 @@ BookWorm本館（`https://bookwormlit.com`・Supabase DB・認証・厳格CSP）
 - **SEO & Google Discover 完全対応**:
   - `max-image-preview:large`、`BlogPosting` / `BreadcrumbList` / `FAQPage` JSON-LD、英語スラッグ、自動 `/sitemap.xml`・`/robots.txt`・`/rss.xml`
   - 1200×675px 高視認Discoverアイキャッチ（`fetchpriority="high"` LCP最適化）
-  - BookWorm共通 Google AdSense (`ca-pub-1171893137083541`・`/ads.txt`)・環境変数 `NEXT_PUBLIC_GA_MEASUREMENT_ID` によるGA4対応
+  - BookWorm共通 Google AdSense (`ca-pub-3218127736728629`・`/ads.txt`)・環境変数 `NEXT_PUBLIC_GA_MEASUREMENT_ID` によるGA4対応
 
 ## デプロイ構成（Vercel Hobby ¥0）
 1. GitHub リポジトリ `komadevai-cmyk/bookworm-blog` を Vercel に接続し、Domains に `bookworm-blog.com`（および `www.bookworm-blog.com` → Apex リダイレクト）を設定

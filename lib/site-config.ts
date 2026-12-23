@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
   authorBio:
     '意識高い系のキラキラ自己啓発はクソだと思うSE。名著の公開一次情報と論文だけで「明日の仕事をすこし軽くする視点」を本音で書いています。',
   adsenseClient:
-    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-1171893137083541',
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-3218127736728629',
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || '',
   gscVerification: 'LaFFiqOipEDJF_JomVuuvyftcgOcQUkjGnFC7vRMNR0',
 } as const;
